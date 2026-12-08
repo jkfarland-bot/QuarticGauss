@@ -90,7 +90,7 @@ fidelity:
     number, and eta(p) as (-1)^k. Exponents in Norm.lean are integers (zpow). The field status.axioms lists axioms
     beyond Lean's standard propext, Quot.sound and Classical.choice, which the proofs use; there are none.
 review:
-  status: self-assessed
+  status: agent-reviewed
   reviewers:
   - Joseph S. Farland
   notes: 'QuarticGauss/Challenge.lean has no definitions. Comparator checks the 10 theorems listed in comparator.json:
