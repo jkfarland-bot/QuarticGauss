@@ -1,0 +1,1 @@
+OK  dictionary, pinned form, chi(a), i^Q, and both class-sum identities at all 50 primes p = 5 mod 8, 13 <= p < 1200

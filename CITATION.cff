@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "QuarticGauss: a Lean 4 formalization of the pinned quartic Gauss sums as class sums"
+authors:
+  - family-names: Farland
+    given-names: Joseph S.
+    orcid: "https://orcid.org/0009-0007-6809-804X"
+version: v1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/jkfarland-bot/QuarticGauss"
+keywords:
+  - Lean 4
+  - Mathlib
+  - quartic Gauss sums
+  - Gauss sums
+  - Jacobi sums
+  - quartic characters
+  - formal verification
+references:
+  - type: article
+    title: "Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean"
+    authors:
+      - family-names: Farland
+        given-names: Joseph S.
+        orcid: "https://orcid.org/0009-0007-6809-804X"
+    year: 2026

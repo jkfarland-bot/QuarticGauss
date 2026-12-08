@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "QuarticGauss.Challenge",
+  "solution_module": "QuarticGauss.Solution",
   "theorem_names": [
     "QuarticGauss.trace_div",
     "QuarticGauss.etilde_eq",

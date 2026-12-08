@@ -1,6 +1,6 @@
 name = "QuarticGauss"
 version = "1.0.0"
-defaultTargets = ["QuarticGauss"]
+defaultTargets = ["QuarticGauss", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -12,8 +12,8 @@ name = "QuarticGauss"
 
 [[lean_lib]]
 name = "Challenge"
-roots = ["Challenge"]
+roots = ["QuarticGauss.Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["QuarticGauss.Solution"]

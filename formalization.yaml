@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'QuarticGauss: pinned quartic Gauss sums as class sums'
+  description: 'For a prime p = 5 mod 8 and the quartic character chi with chi(2) = i, with Jacobi sum J = a + bi
+    (a = 3 mod 4, b = 6 mod 8), the companion paper shows that tau(chi)/sqrt(p) J^n/|J|^n chi(b) and eta(p) Re(tau(chi)/sqrt(p)
+    J^n/|J|^n), eta(p) = (-1)^{(p-5)/8}, are sums of normalized quartic Gauss sums g~(nu, c)(c/|c|)^n over c in
+    {J, conj J} with the numerators -ib^3, -8ib^3 and 1. The development proves: d/c + conj(d/c) = 2ad/(a^2 + b^2),
+    so e~(d/c) is the standard additive character of ZMod p at 2ad; for Mathlib''s Gauss sums over ZMod p, sum_x
+    chi(x) psi(2ax) = conj(chi(2a)) tau(chi, psi), and tau = i chi(a) times that sum when chi(2) = i; for a = 3
+    mod 4 and b = 6 mod 8, p = a^2 + b^2 = 5 mod 8, Q = (p - 1)/4 is odd, -i^{(a^2-1)/4} = i^{Q+1}, its value is
+    1 or -1 as a = 3 or 7 mod 8, and i^Q = i eta(p); and both class-sum identities, from the twist rule, the symbol
+    values and the conjugation rule as hypotheses.'
+  authors:
+  - Joseph S. Farland
+  license: Apache-2.0
+  responsible_maintainers:
+  - Joseph S. Farland
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11L05
+  - 11A15
+  - 11T24
+  - 68V20
+sources:
+- title: Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean
+  authors:
+  - Joseph S. Farland
+  type: article
+  location: 'Companion paper, to be posted on Zenodo (2026); its DOI will be added here at release. Title: Pinned
+    quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean.'
+  relationship: formalizes
+  note: Section 'The formalization' of the paper lists the Lean name of every formalized statement; the alignment
+    below gives the same correspondence.
+  license: CC-BY-4.0
+  author_endorsement: participated
+- title: Quartic Gauss sums over primes and metaplectic theta functions
+  authors:
+  - Chantal David
+  - Alexander Dunn
+  - Alia Hamieh
+  - Hua Lin
+  type: article
+  id: arXiv:2306.11875
+  location: arXiv:2306.11875v5 (2026), to appear in Algebra & Number Theory
+  relationship: background
+  note: The normalization of g~_4(nu, c) and the twist rule (3.4); the class sums in the companion paper are in
+    this normalization.
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/jkfarland-bot/FixedNumerator
+  relationship: other
+  note: FixedNumerator (doi:10.5281/zenodo.23882652) formalizes the local step in extending DDHL Thm 1.1 to a fixed
+    numerator, the theorem that the first class-sum identity feeds. No code is shared.
+- id: https://github.com/jkfarland-bot/SignCollapse
+  relationship: other
+  note: SignCollapse formalizes the sign collapse and the Liouville twist for the same Gauss sums. No code is shared.
+status:
+  scope: 'Formalized: Lemma 3.1, Proposition 3.2, Theorem B(1), Proposition 4.2 and Propositions 5.1 and 5.2 of
+    the companion paper. Not formalized, and proved in the paper: Proposition 4.1, chi(a) = -i^{(a^2-1)/4}, from
+    quartic reciprocity and the supplementary laws; the facts about the prime J (J(chi, chi) = J, a = 3 mod 4, b
+    = 6 mod 8) and the twist and conjugation rules; and the assembly of Theorem A from these.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    framework: Claude.ai with code execution
+    tool_setup: 'AI-assisted: the Lean code was drafted and repaired by Claude against statements chosen by the
+      author, compiled locally with lake, and checked with Palomar''s lake comparator script.'
+    cost:
+      wall_time: about two hours
+      spend_usd: subscription-based
+      hardware: API-only plus a cloud container
+    prompting_notes: The model was asked to formalize the statements without sorry or native_decide.
+  spend_usd: subscription-based
+  notes: The author chose the scope and the statements; the companion paper was drafted with the same assistance.
+fidelity:
+  divergences: There are no definitions. The dictionary is stated for Mathlib's gaussSum of a MulChar and an AddChar
+    of ZMod p, with the residue symbol (./c)_4 on rational integers as the MulChar; the identification of the residues
+    modulo c with ZMod p is in the paper. The class-sum identities reduce_first and reduce_second are identities
+    among complex numbers under hypotheses that record the twist rule at m = -i, b^3, 8, -1 with the symbol values,
+    the conjugation rule, and the pinned dictionary with chi(a) = i^{Q+1}; Q is written 2k + 1 with k a natural
+    number, and eta(p) as (-1)^k. Exponents in Norm.lean are integers (zpow).
+review:
+  status: self-assessed
+  reviewers:
+  - Joseph S. Farland
+  notes: 'QuarticGauss/Challenge.lean has no definitions. Comparator checks the 10 theorems listed in comparator.json:
+    the statement of each must agree with the development. The script numerics/quarticgauss_check.py checks the
+    statements on examples (see numerics/README.md); it is not part of the formal verification. No external referee
+    has reviewed the paper or the formalization.'
+alignment:
+  namespace: QuarticGauss
+  statements:
+  - source: 'Lemma 3.1: d/c + conj(d/c) = 2ad/p'
+    lean: QuarticGauss.trace_div
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Lemma 3.1: e~(d/c) = e(2ad/p)'
+    lean: QuarticGauss.etilde_eq
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: Proposition 3.2; Theorem B(1)
+    lean: QuarticGauss.dictionary
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Theorem B(1): the pinned form'
+    lean: QuarticGauss.dictionary_pinned
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Proposition 4.2: p = 5 mod 8 and Q odd'
+    lean: QuarticGauss.Q_odd
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Proposition 4.2; Theorem B(2): -i^{(a^2-1)/4} = i^{Q+1}'
+    lean: QuarticGauss.chi_a_eq
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Proposition 4.2; Theorem B(2): the value by a mod 8'
+    lean: QuarticGauss.chi_a_value
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Proposition 4.2; Theorem B(2): i^Q = i eta(p)'
+    lean: QuarticGauss.I_pow_Q
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: Proposition 5.1; Theorem A, first identity
+    lean: QuarticGauss.reduce_first
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: Proposition 5.2; Theorem A, second identity
+    lean: QuarticGauss.reduce_second
+    module: QuarticGauss.Challenge
+    status: proved

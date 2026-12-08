@@ -2,6 +2,8 @@
 
 Lean 4 / Mathlib formalization of the passage between quartic Gauss sums over `Z[i]` at primes of degree one, in the normalization of C. David, A. Dunn, A. Hamieh and H. Lin (arXiv:2306.11875v5), and Dirichlet Gauss sums of a quartic character modulo `p`, and of the reduction of the pinned family `p ≡ 5 (mod 8)`, `χ(2) = i`, to sums over the class `c ≡ 1 + λ³ (mod 4)` with the numerators `-ib³` and `-8ib³`.
 
+Companion paper: J. S. Farland, *Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean* (to be posted on Zenodo, 2026; the DOI will be added at release).
+
 ## Statements
 
 The dictionary (`QuarticGauss/Dictionary.lean`). For `c = a + bi` of norm `p = a² + b²`:
@@ -29,9 +31,13 @@ Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`.
 lake exe cache get
 lake build
 bash scripts/verify-comparator.sh
-python3 check/statements.py
+python3 numerics/quarticgauss_check.py
 ```
 
-The comparator replays `Solution` against `Challenge` in the Lean, nanoda and con-ron kernels. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
+`QuarticGauss/Challenge.lean` imports only Mathlib and states the 10 theorems (there are no definitions); `QuarticGauss/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 10 theorems listed in `comparator.json` against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
 
-`check/statements.py` computes, at every prime `p ≡ 5 (mod 8)` with `13 ≤ p < 1200` (50 primes), the pinned character, the Jacobi sum and the Gauss sums `g̃₄(ν, c)` from their definitions, and checks the dictionary, the value of `χ(a)`, `i^Q = i η(p)` and both class-sum identities for `b ∈ {1, 3, 5, 7}` and `n ∈ {-1, 0, 1, 2}`.
+The script in `numerics/` checks the statements on examples; `numerics/README.md` says what each check tests, over what range, and whether it is exact or floating point. It is not part of the formal verification.
+
+## AI assistance
+
+The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. No external human reviewer has checked the formalization.

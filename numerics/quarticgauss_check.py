@@ -8,7 +8,7 @@ g~_4(J) = conj(chi(2a)) tau(chi)/sqrt p; chi(a) = -i^((a^2-1)/4) = i^(Q+1), with
 i^Q = i eta(p); and both class-sum identities of Lemma reduce, for b in {1, 3, 5, 7} and
 n in {-1, 0, 1, 2}. Floating point to 1e-9.
 
-Usage: python3 check/statements.py [bound]
+Usage: python3 numerics/quarticgauss_check.py [bound]
 """
 
 import cmath
