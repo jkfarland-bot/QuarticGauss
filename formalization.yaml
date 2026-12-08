@@ -93,6 +93,7 @@ review:
   status: agent-reviewed
   reviewers:
   - Joseph S. Farland
+  - Claude Sonnet (Anthropic), independent instance, 2026-12-08
   notes: 'QuarticGauss/Challenge.lean has no definitions. Comparator checks the 10 theorems listed in comparator.json:
     the statement of each must agree with the development. The script numerics/quarticgauss_check.py checks the
     statements on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026
