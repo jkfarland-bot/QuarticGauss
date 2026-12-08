@@ -10,7 +10,7 @@ The dictionary (`QuarticGauss/Dictionary.lean`). For `c = a + bi` of norm `p = a
 
 - `trace_div`: `d/c + conj(d/c) = 2ad/(a² + b²)` for real `d`.
 - `etilde_eq`: the standard additive character of `ZMod p` at `2ad` is `exp(2πi (d/c + conj(d/c)))`, that is `ẽ(d/c)`.
-- `dictionary`: for a character `χ` and an additive character `ψ` of `ZMod p`, and `2a ≢ 0`, `Σ_x χ(x) ψ(2ax) = conj(χ(2a)) τ(χ, ψ)`. With `ψ` standard this is `g₄(c) = conj(χ(2a)) τ(χ)`.
+- `dictionary`: for a character `χ` and an additive character `ψ` of `ZMod p`, and `2a ≢ 0`, `Σ_x χ(x) ψ(2ax) = conj(χ(2a)) τ(χ, ψ)`. With `ψ` standard and `χ = (·/c)₄`, the left side is `g₄(c) = √p g̃₄(c)` (unnormalized), so `g̃₄(c) = conj(χ(2a)) τ(χ)/√p`; that reading, which needs the residues modulo `c` to be represented by `0, …, p - 1`, is in the companion paper.
 - `dictionary_pinned`: if `χ(2) = i`, then `τ(χ, ψ) = i χ(a) Σ_x χ(x) ψ(2ax)`.
 
 The two normalizations (`QuarticGauss/Norm.lean`). For the Jacobi sum `J = a + bi`, `a ≡ 3 (mod 4)`, `b ≡ 6 (mod 8)`, quartic reciprocity gives `χ(a) = -i^{(a² - 1)/4}`; then:
@@ -20,7 +20,7 @@ The two normalizations (`QuarticGauss/Norm.lean`). For the Jacobi sum `J = a + b
 - `chi_a_value`: this is `1` for `a ≡ 3 (mod 8)` and `-1` for `a ≡ 7 (mod 8)`.
 - `I_pow_Q`: `i^Q = i η(p)`, `η(p) = (-1)^{(p - 5)/8}`.
 
-The class sums (`QuarticGauss/Reduce.lean`), with `τ = τ(χ)/√p`, `u = J/|J|`, `ν_b = -ib³`, `χ_b = χ(b)`, from the twist rule at `m = -i, b³, 8, -1` with the symbol values `(-i/ϖ)₄ = (-1)^Q i^Q`, `(b³/ϖ)₄ = χ_b³`, `(8/ϖ)₄ = i³`, `(8/ϖ̄)₄ = (-i)³`, `(-1/ϖ)₄ = (-1)^Q`, and conjugation `g(ν, ϖ̄) = conj(g(-ν̄, ϖ))`, all as hypotheses:
+The class sums (`QuarticGauss/Reduce.lean`), with `τ = τ(χ)/√p`, `u = J/|J|`, `ν_b = -ib³`, `χ_b = χ(b)`, from the twist rule at `m = -i, b³, 8, -1` with the symbol values `(-i/ϖ)₄ = (-1)^Q i^Q`, `(b³/ϖ)₄ = χ_b³`, `(8/ϖ)₄ = i³`, `(8/ϖ̄)₄ = (-i)³`, `(-1/ϖ)₄ = (-1)^Q`, and conjugation `g(ν, ϖ̄) = conj(g(-ν̄, ϖ))`, all as hypotheses (these two statements are identities among complex numbers; they contain no Gauss sums over `Z[i]`):
 
 - `reduce_first`: `τ uⁿ χ_b = -½ Σ_{c ∈ {ϖ, ϖ̄}} (g̃(ν_b, c) - i g̃(8ν_b, c)) (c/|c|)ⁿ`.
 - `reduce_second`: `η(p) Re(τ uⁿ) = (1/2i) Σ_{c ∈ {ϖ, ϖ̄}} g̃(1, c) (c/|c|)ⁿ`.

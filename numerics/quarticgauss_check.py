@@ -5,8 +5,9 @@ For every prime p = 5 mod 8 below the bound: the quartic character chi mod p wit
 Jacobi sum J = J(chi, chi) = a + bi, and the Gauss sums g~_4(nu, c) over Z[i] at c = J and conj(J),
 all from their definitions. Checks: J is primary with a = 3 mod 4, b = 6 mod 8; the dictionary
 g~_4(J) = conj(chi(2a)) tau(chi)/sqrt p; chi(a) = -i^((a^2-1)/4) = i^(Q+1), with the value by a mod 8;
-i^Q = i eta(p); and both class-sum identities of Lemma reduce, for b in {1, 3, 5, 7} and
-n in {-1, 0, 1, 2}. Floating point to 1e-9.
+i^Q = i eta(p); (2/J)_4 = i^(ab/2); the hypotheses of reduce_first and reduce_second one by one
+(twist rule at -i, m^3, 8, -1 with the symbol values, conjugation rule); and both class-sum
+identities (the paper's Theorem A), for m in {1, 3, 5, 7} and n in {-1, 0, 1, 2}. Floating point to 1e-9.
 
 Usage: python3 numerics/quarticgauss_check.py [bound]
 """
@@ -92,12 +93,28 @@ for p in range(13, BOUND):
     assert abs(ca - (1 if a % 8 == 3 else -1)) < 1e-12
     eta = (-1) ** ((p - 5) // 8)
     assert abs(I ** (Q % 4) - I * eta) < 1e-12
+    assert abs(symbol((2, 0), c, p) - I ** (((a * b) // 2) % 4)) < 1e-12     # (2/pi)_4 = i^(ab/2)
     u = (a + b * I) / math.sqrt(p)                                        # J / |J|
+    k = (Q - 1) // 2
+    gmi = gt((0, -1), c, p)
+    assert abs(tau - I * I ** ((Q + 1) % 4) * g1) < 1e-9                  # hdict
+    assert abs(gmi - ((-1) ** Q * I ** (Q % 4)).conjugate() * g1) < 1e-9  # twist at -i
+    assert abs(((-1) ** Q * I ** (Q % 4)).conjugate() - (-1) ** k * I) < 1e-12
+    gm1 = gt((-1, 0), c, p)
+    assert abs(gm1 - ((-1) ** Q) * g1) < 1e-9                             # twist at -1
+    assert abs(gt((1, 0), cb, p) - gm1.conjugate()) < 1e-9                # conjugation rule, nu = 1
     for bb in (1, 3, 5, 7):
         if bb % p == 0:
             continue
         nub = mul((0, -1), (bb ** 3, 0))                                  # -i b^3
         nu8 = mul((8, 0), nub)
+        gnu, g8 = gt(nub, c, p), gt(nu8, c, p)
+        gnub, g8b = gt(nub, cb, p), gt(nu8, cb, p)
+        chib = chi[bb % p]
+        assert abs(gnu - (chib ** 3).conjugate() * gmi) < 1e-9             # twist at m^3
+        assert abs(g8 - (I ** 3).conjugate() * gnu) < 1e-9                  # twist at 8 at J
+        assert abs(gnub - gnu.conjugate()) < 1e-9                           # conjugation rule
+        assert abs(g8b - ((-I) ** 3).conjugate() * gnub) < 1e-9             # twist at 8 at conj J
         for n in (-1, 0, 1, 2):
             lhs = tau * u ** n * chi[bb % p]
             rhs = -0.5 * ((gt(nub, c, p) - I * gt(nu8, c, p)) * u ** n
@@ -108,4 +125,4 @@ for p in range(13, BOUND):
         rhs = (gt((1, 0), c, p) * u ** n + gt((1, 0), cb, p) * u.conjugate() ** n) / (2 * I)
         assert abs(lhs - rhs) < 1e-9
     count += 1
-print(f"OK  dictionary, pinned form, chi(a), i^Q, and both class-sum identities at all {count} primes p = 5 mod 8, 13 <= p < {BOUND}")
+print(f"OK  dictionary, pinned form, chi(a), i^Q, (2/J)_4, the hypotheses of reduce_first and reduce_second, and both class-sum identities at all {count} primes p = 5 mod 8, 13 <= p < {BOUND}")

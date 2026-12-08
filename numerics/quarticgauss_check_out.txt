@@ -1,1 +1,1 @@
-OK  dictionary, pinned form, chi(a), i^Q, and both class-sum identities at all 50 primes p = 5 mod 8, 13 <= p < 1200
+OK  dictionary, pinned form, chi(a), i^Q, (2/J)_4, the hypotheses of reduce_first and reduce_second, and both class-sum identities at all 50 primes p = 5 mod 8, 13 <= p < 1200
