@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuarticGauss.trace_div",
+    "QuarticGauss.etilde_eq",
+    "QuarticGauss.dictionary",
+    "QuarticGauss.dictionary_pinned",
+    "QuarticGauss.Q_odd",
+    "QuarticGauss.chi_a_eq",
+    "QuarticGauss.chi_a_value",
+    "QuarticGauss.I_pow_Q",
+    "QuarticGauss.reduce_first",
+    "QuarticGauss.reduce_second"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
