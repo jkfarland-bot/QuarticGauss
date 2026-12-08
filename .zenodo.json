@@ -15,6 +15,12 @@
       "resource_type": "software"
     },
     {
+      "identifier": "10.5281/zenodo.24988607",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "arXiv:2306.11875",
       "relation": "references",
       "scheme": "arxiv"

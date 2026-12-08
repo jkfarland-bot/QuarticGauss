@@ -29,8 +29,9 @@ sources:
   authors:
   - Joseph S. Farland
   type: article
-  location: 'Companion paper, to be posted on Zenodo (2026); its DOI will be added here at release. Title: Pinned
-    quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean.'
+  location: 'Companion paper, Zenodo (2026), doi:10.5281/zenodo.24988607 (all versions; v1.0 is doi:10.5281/zenodo.24988608).
+    Title: Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in
+    Lean.'
   relationship: formalizes
   note: Section 'The formalization' of the paper lists the Lean name of every formalized statement; the alignment
     below gives the same correspondence.
@@ -54,7 +55,7 @@ related_formalizations:
   relationship: other
   note: FixedNumerator (doi:10.5281/zenodo.23882652) formalizes the local step in extending DDHL Thm 1.1 to a fixed
     numerator, the theorem that the first class-sum identity feeds. No code is shared.
-- id: https://github.com/jkfarland-bot/SignCollapse
+- id: https://doi.org/10.5281/zenodo.24987819
   relationship: other
   note: SignCollapse formalizes the sign collapse and the Liouville twist for the same Gauss sums. No code is shared.
 status:

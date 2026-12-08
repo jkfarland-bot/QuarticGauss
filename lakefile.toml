@@ -1,5 +1,5 @@
 name = "QuarticGauss"
-version = "1.0.0"
+version = "1.0.1"
 defaultTargets = ["QuarticGauss", "Challenge", "Solution"]
 
 [[require]]

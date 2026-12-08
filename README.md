@@ -2,7 +2,9 @@
 
 Lean 4 / Mathlib formalization of the passage between quartic Gauss sums over `Z[i]` at primes of degree one, in the normalization of C. David, A. Dunn, A. Hamieh and H. Lin (arXiv:2306.11875v5), and Dirichlet Gauss sums of a quartic character modulo `p`, and of the reduction of the pinned family `p ≡ 5 (mod 8)`, `χ(2) = i`, to sums over the class `c ≡ 1 + λ³ (mod 4)` with the numerators `-ib³` and `-8ib³`.
 
-Companion paper: J. S. Farland, *Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean* (to be posted on Zenodo, 2026; the DOI will be added at release).
+Companion paper: J. S. Farland, *Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean* (Zenodo, 2026), doi:[10.5281/zenodo.24988607](https://doi.org/10.5281/zenodo.24988607).
+
+Software archive: doi:[10.5281/zenodo.24987838](https://doi.org/10.5281/zenodo.24987838) (all versions).
 
 ## Statements
 
