@@ -69,9 +69,9 @@ related_formalizations:
     numerator, the theorem that the first class-sum identity feeds. No code is shared.
 - id: https://github.com/jkfarland-bot/Reciprocity
   relationship: adapts
-  note: Reciprocity proves quartic reciprocity over Z[i] and the sign of the quadratic Gauss sum. QuarticGauss/Reciprocity
-    contains its development files from commit f52d12a, with only the module paths changed; QuarticGauss has no
-    external dependency besides Mathlib.
+  note: Reciprocity (doi:10.5281/zenodo.25058505) proves quartic reciprocity over Z[i] and the sign of the quadratic
+    Gauss sum. QuarticGauss/Reciprocity contains its development files from commit f52d12a, with only the module
+    paths changed; QuarticGauss has no external dependency besides Mathlib.
 - id: https://doi.org/10.5281/zenodo.24987819
   relationship: other
   note: SignCollapse formalizes the sign collapse and the Liouville twist for the same Gauss sums. No code is shared.
