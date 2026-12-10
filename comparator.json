@@ -11,7 +11,19 @@
     "QuarticGauss.chi_a_value",
     "QuarticGauss.I_pow_Q",
     "QuarticGauss.reduce_first",
-    "QuarticGauss.reduce_second"
+    "QuarticGauss.reduce_second",
+    "QuarticGauss.residue_bijective",
+    "QuarticGauss.g4_eq_sum",
+    "QuarticGauss.qsym_mul",
+    "QuarticGauss.exists_mulChar",
+    "QuarticGauss.qsym_I",
+    "QuarticGauss.qsym_neg_one",
+    "QuarticGauss.qsym_star",
+    "QuarticGauss.g4_eq_gaussSum",
+    "QuarticGauss.g4_twist",
+    "QuarticGauss.g4_star",
+    "QuarticGauss.class_sum_first",
+    "QuarticGauss.class_sum_second"
   ],
   "definition_names": [],
   "permitted_axioms": [

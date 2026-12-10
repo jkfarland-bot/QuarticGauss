@@ -67,7 +67,7 @@ theorem etilde_eq' (p : ℕ) [NeZero p] (a b d : ℤ) (hp : a ^ 2 + b ^ 2 = p) :
   rw [show ((a : ℂ) ^ 2 + (b : ℂ) ^ 2) = (p : ℂ) by exact_mod_cast hp]
   ring
 
-/-- **The dictionary'.** For `2a` a unit modulo `p`,
+/-- **The dictionary.** For `2a` a unit modulo `p`,
 `∑_x χ(x) ψ(2a x) = conj(χ(2a)) τ(χ, ψ)`. -/
 theorem dictionary' {p : ℕ} [Fact p.Prime] (χ : MulChar (ZMod p) ℂ) (ψ : AddChar (ZMod p) ℂ)
     (a : ZMod p) (ha : 2 * a ≠ 0) :

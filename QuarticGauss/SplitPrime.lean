@@ -462,8 +462,8 @@ theorem iota_ne_zero (hab : a ^ 2 + b ^ 2 = p) : iota p a b ≠ 0 := by
 
 /-- `(i/c)₄ = i^Q`. -/
 theorem qsym_I' (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) :
-    qsym ⟨a, b⟩ ⟨0, 1⟩ = I ^ ((p - 1) / 4) :=
-  qsym_eq_I_pow hab hp2 (by rw [phi_I]; exact iota_ne_zero hab) (by rw [phi_I])
+    qsym ⟨a, b⟩ ⟨0, 1⟩ = I ^ ((p - 1) / 4) := by
+  exact qsym_eq_I_pow hab hp2 (by rw [phi_I]; exact iota_ne_zero hab) (by rw [phi_I])
 
 /-- `(-1/c)₄ = (-1)^Q`. -/
 theorem qsym_neg_one' (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) :
@@ -677,7 +677,7 @@ theorem class_sum_first' (hab : a ^ 2 + b ^ 2 = p) (hp8 : p % 8 = 5) (χ : MulCh
   rw [this, conj_unit]
 
 /-- **The second class-sum identity, for the actual Gauss sums.** Under the hypotheses of
-`class_sum_first'`, with `η(p) = (-1)^((p - 5)/8)`:
+`class_sum_first`, with `η(p) = (-1)^((p - 5)/8)`:
 `η(p) Re(τ̂ (ϖ/√p)ⁿ) = (1/2i) ∑_{c ∈ {ϖ, ϖ̄}} g̃(1, c) (c/√p)ⁿ`. -/
 theorem class_sum_second' (hab : a ^ 2 + b ^ 2 = p) (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ)
     (hχ : ∀ n : ℤ, χ n = qsym ⟨a, b⟩ n) (hpin : qsym ⟨a, b⟩ 2 = I)

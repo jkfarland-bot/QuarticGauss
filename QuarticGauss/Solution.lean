@@ -32,7 +32,7 @@ theorem etilde_eq (p : ℕ) [NeZero p] (a b d : ℤ) (hp : a ^ 2 + b ^ 2 = p) :
   apply etilde_eq'
   assumption
 
-/-- **The dictionary'.** For `2a` a unit modulo `p`,
+/-- **The dictionary.** For `2a` a unit modulo `p`,
 `∑_x χ(x) ψ(2a x) = conj(χ(2a)) τ(χ, ψ)`. -/
 theorem dictionary {p : ℕ} [Fact p.Prime] (χ : MulChar (ZMod p) ℂ) (ψ : AddChar (ZMod p) ℂ)
     (a : ZMod p) (ha : 2 * a ≠ 0) :
@@ -87,5 +87,101 @@ theorem reduce_second (k : ℕ) (n : ℤ) (τ u g1 gm1 g1b : ℂ)
     (hbar : g1b = conj gm1) :
     (((-1) ^ k * (τ * u ^ n).re : ℝ) : ℂ) = 1 / (2 * I) * (g1 * u ^ n + g1b * conj u ^ n) := by
   apply reduce_second' <;> assumption
+
+/-! ## Quartic Gauss sums at split primes of `ℤ[i]`, for the actual objects -/
+
+/-- **The integers `0, …, p - 1` represent the residues modulo `c`.** -/
+theorem residue_bijective {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) :
+    Function.Bijective (fun n : Fin p =>
+      (Ideal.Quotient.mk (Ideal.span {(⟨a, b⟩ : GaussianInt)}) ((n : ℕ) : GaussianInt))) := by
+  exact residue_bijective' hab
+
+/-- **`g₄` as a sum over `ZMod p`.** -/
+theorem g4_eq_sum {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (ν : GaussianInt) :
+    g4 ⟨a, b⟩ ν = ∑ t : ZMod p, qsym ⟨a, b⟩ ((t.val : ℤ) : GaussianInt) *
+      etilde ((ν : ℂ) * ((((t.val : ℤ) : GaussianInt)) : ℂ) / ((⟨a, b⟩ : GaussianInt) : ℂ)) := by
+  exact g4_eq_sum' hab ν
+
+/-- **Multiplicativity of the symbol.** -/
+theorem qsym_mul {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) (d d' : GaussianInt) :
+    qsym ⟨a, b⟩ (d * d') = qsym ⟨a, b⟩ d * qsym ⟨a, b⟩ d' := by
+  apply qsym_mul' (p := p) <;> assumption
+
+/-- **The symbol restricts to a character of `ZMod p`.** -/
+theorem exists_mulChar {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) :
+    ∃ χ : MulChar (ZMod p) ℂ, ∀ n : ℤ, χ n = qsym ⟨a, b⟩ n := by
+  apply exists_mulChar' (p := p) <;> assumption
+
+/-- `(i/c)₄ = i^Q`. -/
+theorem qsym_I {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) :
+    qsym ⟨a, b⟩ ⟨0, 1⟩ = I ^ ((p - 1) / 4) := by
+  apply qsym_I' (p := p) <;> assumption
+
+/-- `(-1/c)₄ = (-1)^Q`. -/
+theorem qsym_neg_one {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) :
+    qsym ⟨a, b⟩ (-1) = (-1) ^ ((p - 1) / 4) := by
+  apply qsym_neg_one' (p := p) <;> assumption
+
+/-- **The symbol at the conjugate prime.** `(d̄/c̄)₄ = conj((d/c)₄)`. -/
+theorem qsym_star {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) (d : GaussianInt) :
+    qsym ⟨a, -b⟩ (star d) = conj (qsym ⟨a, b⟩ d) := by
+  apply qsym_star' (p := p) <;> assumption
+
+/-- **The quartic Gauss sum at a split prime, for every numerator prime to it.** For `c = a + bi` of
+prime norm `p ≠ 2`, a character `χ` of `ZMod p` that agrees with `(·/c)₄` on the integers, and `ν`
+prime to `c`: `g₄(ν, c) = conj((2aν/c)₄) τ(χ)`, with `τ(χ)` the Gauss sum for the standard additive
+character of `ZMod p`. -/
+theorem g4_eq_gaussSum {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) (χ : MulChar (ZMod p) ℂ)
+    (hχ : ∀ n : ℤ, χ n = qsym ⟨a, b⟩ n) {ν : GaussianInt} (hν : ¬ (⟨a, b⟩ : GaussianInt) ∣ ν) :
+    g4 ⟨a, b⟩ ν = conj (qsym ⟨a, b⟩ (2 * a * ν)) * gaussSum χ ZMod.stdAddChar := by
+  apply g4_eq_gaussSum' (p := p) <;> assumption
+
+/-- **The twist rule.** For `r` and `ν` prime to `c`: `g₄(rν, c) = conj((r/c)₄) g₄(ν, c)`. -/
+theorem g4_twist {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) {r ν : GaussianInt}
+    (hr : ¬ (⟨a, b⟩ : GaussianInt) ∣ r) (hν : ¬ (⟨a, b⟩ : GaussianInt) ∣ ν) :
+    g4 ⟨a, b⟩ (r * ν) = conj (qsym ⟨a, b⟩ r) * g4 ⟨a, b⟩ ν := by
+  apply g4_twist' (p := p) <;> assumption
+
+/-- **The conjugation rule.** For `ν` with `c ∤ ν̄`: `g₄(ν, c̄) = conj(g₄(-ν̄, c))`. -/
+theorem g4_star {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp2 : p ≠ 2) {ν : GaussianInt}
+    (hν : ¬ (⟨a, b⟩ : GaussianInt) ∣ star ν) :
+    g4 ⟨a, -b⟩ ν = conj (g4 ⟨a, b⟩ (-star ν)) := by
+  apply g4_star' (p := p) <;> assumption
+
+/-- **The first class-sum identity, for the actual Gauss sums.** Let `p ≡ 5 (mod 8)` be prime,
+`ϖ = a + bi` with `a² + b² = p`, pinned by `(2/ϖ)₄ = i`, with `(a/ϖ)₄ = i^(Q+1)`, `Q = (p - 1)/4` (the
+value given by quartic reciprocity), and `χ` the character of `ZMod p` induced by `(·/ϖ)₄`. For an
+integer `m` prime to `p`, `ν = -i m³` and every `n`, with `τ̂ = τ(χ)/√p`, `g̃ = g₄/√p` and
+`ϖ/|ϖ| = ϖ/√p`:
+`τ̂ (ϖ/√p)ⁿ (m/ϖ)₄ = -½ ∑_{c ∈ {ϖ, ϖ̄}} (g̃(ν, c) - i g̃(8ν, c)) (c/√p)ⁿ`. -/
+theorem class_sum_first {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ)
+    (hχ : ∀ n : ℤ, χ n = qsym ⟨a, b⟩ n) (hpin : qsym ⟨a, b⟩ 2 = I)
+    (hrec : qsym ⟨a, b⟩ a = I ^ ((p - 1) / 4 + 1)) {m : ℤ} (hm : ¬ (p : ℤ) ∣ m) (n : ℤ) :
+    gaussSum χ ZMod.stdAddChar / (Real.sqrt p : ℂ) *
+        ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n * qsym ⟨a, b⟩ m =
+      -(1 / 2) *
+        ((g4 ⟨a, b⟩ (⟨0, -1⟩ * m ^ 3) / (Real.sqrt p : ℂ) -
+              I * (g4 ⟨a, b⟩ (8 * (⟨0, -1⟩ * m ^ 3)) / (Real.sqrt p : ℂ))) *
+            ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n +
+          (g4 ⟨a, -b⟩ (⟨0, -1⟩ * m ^ 3) / (Real.sqrt p : ℂ) -
+              I * (g4 ⟨a, -b⟩ (8 * (⟨0, -1⟩ * m ^ 3)) / (Real.sqrt p : ℂ))) *
+            ((((⟨a, -b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n) := by
+  apply class_sum_first' (p := p) <;> assumption
+
+/-- **The second class-sum identity, for the actual Gauss sums.** Under the hypotheses of
+`class_sum_first`, with `η(p) = (-1)^((p - 5)/8)`:
+`η(p) Re(τ̂ (ϖ/√p)ⁿ) = (1/2i) ∑_{c ∈ {ϖ, ϖ̄}} g̃(1, c) (c/√p)ⁿ`. -/
+theorem class_sum_second {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ)
+    (hχ : ∀ n : ℤ, χ n = qsym ⟨a, b⟩ n) (hpin : qsym ⟨a, b⟩ 2 = I)
+    (hrec : qsym ⟨a, b⟩ a = I ^ ((p - 1) / 4 + 1)) (n : ℤ) :
+    (((-1) ^ ((p - 5) / 8) *
+        (gaussSum χ ZMod.stdAddChar / (Real.sqrt p : ℂ) *
+          ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n).re : ℝ) : ℂ) =
+      1 / (2 * I) *
+        (g4 ⟨a, b⟩ 1 / (Real.sqrt p : ℂ) * ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n +
+          g4 ⟨a, -b⟩ 1 / (Real.sqrt p : ℂ) *
+            ((((⟨a, -b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n) := by
+  apply class_sum_second' (p := p) <;> assumption
+
 
 end QuarticGauss
