@@ -254,7 +254,7 @@ print(f"OK  the SplitPrime definitions computed literally (symbol by divisibilit
 # qsym_a_primary, (a/c)_4 = i^((p-1)/4 + 1), with the symbol by divisibility in Z[i] (exact).
 BOUND3 = int(sys.argv[3]) if len(sys.argv) > 3 else 2000
 count3 = 0
-for p in range(13, BOUND3):
+for p in range(5, BOUND3):
     if not (is_prime(p) and p % 8 == 5):
         continue
     for a in range(-p, p + 1):

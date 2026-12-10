@@ -79,8 +79,8 @@ status:
     Reciprocity dependency, Proposition 4.1 ((a/c)_4 = i^{Q+1} for c primary) and both identities for primary c
     without that hypothesis; and the facts about the Jacobi sum (J(chi, chi) is the prime c that induces chi, with
     a = 3 mod 4, b = 6 mod 8), with Theorem A at c = J(chi, chi); and g~(c)^2 = -c/|c| at primary primes of degree
-    one, the input that SignCollapse assumes. Not formalized: Proposition 4.1 in the paper''s form -i^{(a^2-1)/4}
-    (the Lean statements use i^{Q+1}, equal by chi_a_eq).'
+    one, the input that SignCollapse assumes. Proposition 4.1 in the paper''s form -i^{(a^2-1)/4} follows from qsym_a_primary
+    and chi_a_eq (the Lean statements use i^{Q+1}).'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -118,6 +118,7 @@ review:
   reviewers:
   - Joseph S. Farland
   - Claude Sonnet (Anthropic), independent instance, 2026-12-08
+  - Claude Sonnet (Anthropic), independent instance, 2026-12-10
   notes: 'The definitions in QuarticGauss/Challenge.lean are copied verbatim from the development. Comparator checks
     the 32 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
@@ -131,9 +132,12 @@ review:
     over Z[i] outside Lean; the twelve statements added in response (residue_bijective, g4_eq_sum, qsym_mul, exists_mulChar,
     qsym_I, qsym_neg_one, qsym_star, g4_eq_gaussSum, g4_twist, g4_star, class_sum_first, class_sum_second), with
     the definitions etilde, qexp, qsym and g4, were checked against the paper and the numerics by the author''s
-    assistant, not by an independent reviewer. The three statements of version 1.2 (qsym_a_primary, class_sum_first_primary,
-    class_sum_second_primary) were checked the same way, as were the six Jacobi-sum statements and g4_sq of version
-    1.2. This is an AI review: no external human referee has reviewed the paper or the formalization.'
+    assistant. On 10 December 2026 a second independent instance of Claude Sonnet (Anthropic) reviewed these twelve
+    and the ten statements of version 1.2 (qsym_a_primary, class_sum_first_primary, class_sum_second_primary, the
+    six Jacobi-sum statements and g4_sq) against the README, this file and the numerics, and recomputed three of
+    them independently; its report is review/challenge_review_2026-12-10.md. It found no mismatch in the Lean statements;
+    the one change it required, a count in the numerics, was made. This is an AI review: no external human referee
+    has reviewed the paper or the formalization.'
 alignment:
   namespace: QuarticGauss
   statements:

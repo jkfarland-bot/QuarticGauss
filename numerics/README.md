@@ -1,6 +1,6 @@
 # Numerical checks
 
-`quarticgauss_check.py` (Python 3, standard library only) checks the statements of `QuarticGauss/Challenge.lean`, and the inputs that enter them as hypotheses, on the actual Gauss sums. It is not part of the formal verification. Output: `quarticgauss_check_out.txt`.
+`quarticgauss_check.py` (Python 3, standard library only) checks the statements of `QuarticGauss/Challenge.lean`, and the inputs that enter them as hypotheses, on the actual Gauss sums (Parts 1, 3 and 4 compute them through the dictionary of `g4_eq_sum` and `etilde_eq`; Part 2 computes the definitions literally). It is not part of the formal verification. Output: `quarticgauss_check_out.txt`.
 
 ```
 python3 quarticgauss_check.py > quarticgauss_check_out.txt
@@ -8,7 +8,7 @@ python3 quarticgauss_check.py > quarticgauss_check_out.txt
 
 At every prime `p ≡ 5 (mod 8)` with `13 ≤ p < 1200` (50 primes), from the definitions: the quartic character `χ` with `χ(2) = i` (from a primitive root), the Jacobi sum `J = J(χ, χ)`, `τ(χ)`, and `g̃₄(ν, c)` at `c = J` and `c = J̄` (sum over the residues `0, …, p - 1`, symbol `d^{(p-1)/4}` modulo `c`). `J` is computed in floating point and rounded to the nearest Gaussian integer (the script asserts that it is within `1e-9` of it), so the integer facts about `a` and `b` are exact for the rounded value; other complex values are double precision with tolerance `1e-9` (`1e-12` for fourth roots of unity). Everything is tested at the pinned instances only: the standard additive character, the pinned `χ` and `a = Re J`; the general statements for arbitrary `χ`, `ψ` and `a` are not sampled. It checks:
 
-- `J = a + bi` with `a² + b² = p`, `a ≡ 3 (mod 4)`, `b ≡ 6 (mod 8)`, `(x/J)₄ = χ(x)` for `1 ≤ x < p`, and `(2/J)₄ = i^{ab/2}` (formalized in version 1.2: `jacobiSum_pinned` and the Reciprocity supplement for 2);
+- `J = a + bi` with `a² + b² = p`, `a ≡ 3 (mod 4)`, `b ≡ 6 (mod 8)`, `(x/J)₄ = χ(x)` for `1 ≤ x < p`, and `(2/J)₄ = i^{ab/2}` (used in the proof of `jacobiSum_pinned`, through the Reciprocity supplement for 2; not a separate statement);
 - `dictionary` and `dictionary_pinned`: `g̃₄(J) = conj(χ(2a)) τ(χ)/√p` and `τ(χ)/√p = i χ(a) g̃₄(J)`;
 - `Q_odd`, and `χ(a) = -i^{(a² - 1)/4} = i^{Q + 1}` with the value by `a mod 8` (the first equality is derived in the paper from quartic reciprocity; version 1.2 proves `(a/c)₄ = i^{Q+1}` as `qsym_a_primary`; `chi_a_eq` and `chi_a_value` are formalized);
 - `I_pow_Q`: `i^Q = i η(p)`;
@@ -25,7 +25,7 @@ Part 2 computes the definitions of `QuarticGauss/SplitPrime.lean` literally, for
 - `g4_eq_gaussSum`, `g4_twist` (six `r`) and `g4_star` for the six numerators prime to `c`;
 - `class_sum_first` and `class_sum_second` at the eight `c` with `p ≡ 5 (mod 8)` that satisfy the two hypotheses `(2/c)₄ = i` and `(a/c)₄ = i^{Q+1}` (checked), for `m ∈ {1, 3, -5, 7}` and `n ∈ {-1, 0, 1, 2}`.
 
-Part 3 (version 1.2) checks `qsym_a_primary` in exact arithmetic: `(a/c)₄ = i^((p-1)/4 + 1)` at every `c = a + bi` with `a² + b² = p ≡ 5 (mod 8)` prime, `p < 2000`, `b` even and `a ≡ 3 (mod 4)` (156 elements `c`). The two `_primary` class-sum theorems combine this with `class_sum_first` and `class_sum_second`, which Part 2 checks.
+Part 3 (version 1.2) checks `qsym_a_primary` in exact arithmetic: `(a/c)₄ = i^((p-1)/4 + 1)` at every `c = a + bi` with `a² + b² = p ≡ 5 (mod 8)` prime, `p < 2000`, `b` even and `a ≡ 3 (mod 4)` (158 elements `c`). The two `_primary` class-sum theorems combine this with `class_sum_first` and `class_sum_second`, which Part 2 checks.
 
 The statements of `QuarticGauss/JacobiPinned.lean` are checked in Part 1, which computes `χ` from a primitive root with `χ(2) = i`, the Jacobi sum `J` and the symbol modulo `J` at each prime: `J = a + bi` with `a² + b² = p`, `a ≡ 3 (mod 4)`, `b ≡ 6 (mod 8)` and `(x/J)₄ = χ(x)` for `1 ≤ x < p`, and both class-sum identities at `c = J`.
 
