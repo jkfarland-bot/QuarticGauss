@@ -1,7 +1,7 @@
 module
 
 public import QuarticGauss.SplitPrime
-public import Reciprocity
+public import QuarticGauss.Reciprocity.Main
 
 @[expose] public section
 

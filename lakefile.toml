@@ -17,8 +17,3 @@ roots = ["QuarticGauss.Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["QuarticGauss.Solution"]
-
-[[require]]
-name = "Reciprocity"
-git = "https://github.com/jkfarland-bot/Reciprocity"
-rev = "f52d12a9fedad6f0cf12f8f7180813b6590fbdad"
