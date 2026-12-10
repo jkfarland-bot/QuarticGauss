@@ -125,7 +125,7 @@ review:
   - Claude Sonnet (Anthropic), independent instance, 2026-12-08
   - Claude Sonnet (Anthropic), independent instance, 2026-12-10
   notes: 'The definitions in QuarticGauss/Challenge.lean are copied verbatim from the development. Comparator checks
-    the 32 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
+    the 44 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
     use it; comparator.json lists no definition targets. The script numerics/quarticgauss_check.py checks the statements
     on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 the 10 statements
