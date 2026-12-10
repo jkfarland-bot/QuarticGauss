@@ -16,3 +16,13 @@ At every prime `p ≡ 5 (mod 8)` with `13 ≤ p < 1200` (50 primes), from the de
 - the two conclusions, for odd `m ∈ {1, 3, 5, 7}` prime to `p` and `n ∈ {-1, 0, 1, 2}`.
 
 `trace_div` and `etilde_eq` are not tested separately; they enter every evaluation of `g̃₄`.
+
+Part 2 computes the definitions of `QuarticGauss/SplitPrime.lean` literally, for every `c = a + bi` with `a² + b² = p`, `p ≡ 1 (mod 4)` prime, `p < 110` (all eight choices of signs and order of `a, b`; 104 elements `c`): `qsym` by the divisibility conditions on `d^Q` in `Z[i]` (exact integer arithmetic), and `g4` as a sum over one representative of each class of `Z[i]/(c)`, the representatives found by testing divisibility by `c` over the box `0 ≤ x, y < p` (so they are not the integers `0, …, p - 1`). Sums are double precision with tolerance `1e-9`. It checks:
+
+- that `Z[i]/(c)` has `p` classes and that `0, …, p - 1` lie in distinct classes (`residue_bijective`);
+- `g4_eq_sum`, for six numerators `ν`;
+- that the symbol is a character on `ZMod p` (`exists_mulChar`, on a sample of pairs), `qsym_I`, `qsym_neg_one`, and `qsym_mul` and `qsym_star` on six elements;
+- `g4_eq_gaussSum`, `g4_twist` (six `r`) and `g4_star` for the six numerators prime to `c`;
+- `class_sum_first` and `class_sum_second` at the eight `c` with `p ≡ 5 (mod 8)` that satisfy the two hypotheses `(2/c)₄ = i` and `(a/c)₄ = i^{Q+1}` (checked), for `m ∈ {1, 3, -5, 7}` and `n ∈ {-1, 0, 1, 2}`.
+
+Usage: `python3 quarticgauss_check.py [bound1] [bound2]`, defaults 1200 and 110.
