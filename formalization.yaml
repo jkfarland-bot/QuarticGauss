@@ -10,11 +10,12 @@ project:
     at i and (-1)^Q at -1 (Q = (p - 1)/4), and (conj d/conj c)_4 = conj((d/c)_4); for nu prime to c, g4(nu, c) =
     conj((2a nu/c)_4) tau(chi) with tau(chi) Mathlib''s Gauss sum for the standard additive character; the twist
     rule and the conjugation rule. For p = 5 mod 8 and c pinned by (2/c)_4 = i, with the value (a/c)_4 = i^{Q+1}
-    that quartic reciprocity gives taken as a hypothesis, it proves both class-sum identities: tau(chi)/sqrt(p)
-    (c/sqrt p)^n (m/c)_4 and eta(p) Re(tau(chi)/sqrt(p) (c/sqrt p)^n), eta(p) = (-1)^{(p-5)/8}, are sums of g4(nu,
-    c'')/sqrt(p) (c''/sqrt p)^n over c'' in {c, conj c} with the numerators -i m^3, -8i m^3 and 1. The earlier statements
-    remain: the trace identity, the dictionary for Gauss sums over ZMod p, the normalization arithmetic, and the
-    algebraic reductions.'
+    taken as a hypothesis, it proves both class-sum identities: tau(chi)/sqrt(p) (c/sqrt p)^n (m/c)_4 and eta(p)
+    Re(tau(chi)/sqrt(p) (c/sqrt p)^n), eta(p) = (-1)^{(p-5)/8}, are sums of g4(nu, c'')/sqrt(p) (c''/sqrt p)^n over
+    c'' in {c, conj c} with the numerators -i m^3, -8i m^3 and 1. The earlier statements remain: the trace identity,
+    the dictionary for Gauss sums over ZMod p, the normalization arithmetic, and the algebraic reductions. Version
+    1.2 depends on the Reciprocity development, which proves quartic reciprocity over Z[i]: it proves (a/c)_4 =
+    i^{Q+1} for c primary (b even, a = 3 mod 4), and both class-sum identities for primary c without that hypothesis.'
   authors:
   - Joseph S. Farland
   license: Apache-2.0
@@ -59,6 +60,10 @@ related_formalizations:
   relationship: other
   note: FixedNumerator (doi:10.5281/zenodo.23882652) formalizes the local step in extending DDHL Thm 1.1 to a fixed
     numerator, the theorem that the first class-sum identity feeds. No code is shared.
+- id: https://github.com/jkfarland-bot/Reciprocity
+  relationship: builds-on
+  note: Reciprocity proves quartic reciprocity over Z[i]; QuarticGauss depends on it (pinned commit) for the value
+    (a/c)_4 = i^{Q+1}.
 - id: https://doi.org/10.5281/zenodo.24987819
   relationship: other
   note: SignCollapse formalizes the sign collapse and the Liouville twist for the same Gauss sums. No code is shared.
@@ -66,10 +71,10 @@ status:
   scope: 'Formalized: Lemma 3.1, Proposition 3.2, Theorem B(1) for the actual Gauss sums at every numerator prime
     to c (with the identification of the residues modulo c with ZMod p), the residue-symbol facts of Section 2.1,
     the twist rule and the conjugation rule of Section 2.3, Proposition 4.2, Propositions 5.1 and 5.2, and both
-    identities of Theorem A for the actual Gauss sums, with (a/c)_4 = i^{Q+1} as a hypothesis. Not formalized, and
-    proved in the paper: Proposition 4.1, (a/c)_4 = -i^{(a^2-1)/4} = i^{Q+1}, from quartic reciprocity and the supplementary
-    laws (Mathlib has no quartic residue symbol or quartic reciprocity); and the facts about the Jacobi sum (J(chi,
-    chi) is the prime c that induces chi, with a = 3 mod 4, b = 6 mod 8), which the formal statements do not use.'
+    identities of Theorem A for the actual Gauss sums, with (a/c)_4 = i^{Q+1} as a hypothesis, and, through the
+    Reciprocity dependency, Proposition 4.1 ((a/c)_4 = i^{Q+1} for c primary) and both identities for primary c
+    without that hypothesis. Not formalized: the facts about the Jacobi sum (J(chi, chi) is the prime c that induces
+    chi, with a = 3 mod 4, b = 6 mod 8), which the formal statements do not use.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -96,17 +101,19 @@ fidelity:
     + (-b)i. The character chi of ZMod p is any MulChar that agrees with (./c)_4 on the integers (exists_mulChar
     shows that one exists). In the class-sum theorems |c| is written sqrt p, the normalized Gauss sum g4/sqrt p,
     nu = -i m^3 as <0, -1> * m^3, and the pinning (2/c)_4 = i and the reciprocity value (a/c)_4 = i^{Q+1} are hypotheses;
-    the theorems hold for any such c, not only for the Jacobi sum. reduce_first and reduce_second are the algebraic
-    cores, identities among complex numbers; the class-sum theorems instantiate them with the actual Gauss sums.
-    Exponents in Norm.lean are integers (zpow). The field status.axioms lists axioms beyond Lean's standard propext,
-    Quot.sound and Classical.choice, which the proofs use; there are none.
+    the theorems hold for any such c, not only for the Jacobi sum. In class_sum_first_primary and class_sum_second_primary
+    the reciprocity value is replaced by b even and a = 3 mod 4, and qsym_a_primary proves it through qsym_eq_qres
+    and the Reciprocity theorem qres_a_pinned. reduce_first and reduce_second are the algebraic cores, identities
+    among complex numbers; the class-sum theorems instantiate them with the actual Gauss sums. Exponents in Norm.lean
+    are integers (zpow). The field status.axioms lists axioms beyond Lean's standard propext, Quot.sound and Classical.choice,
+    which the proofs use; there are none.
 review:
   status: agent-reviewed
   reviewers:
   - Joseph S. Farland
   - Claude Sonnet (Anthropic), independent instance, 2026-12-08
   notes: 'The definitions in QuarticGauss/Challenge.lean are copied verbatim from the development. Comparator checks
-    the 22 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
+    the 25 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
     use it; comparator.json lists no definition targets. The script numerics/quarticgauss_check.py checks the statements
     on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 the 10 statements
@@ -118,8 +125,9 @@ review:
     over Z[i] outside Lean; the twelve statements added in response (residue_bijective, g4_eq_sum, qsym_mul, exists_mulChar,
     qsym_I, qsym_neg_one, qsym_star, g4_eq_gaussSum, g4_twist, g4_star, class_sum_first, class_sum_second), with
     the definitions etilde, qexp, qsym and g4, were checked against the paper and the numerics by the author''s
-    assistant, not by an independent reviewer. This is an AI review: no external human referee has reviewed the
-    paper or the formalization.'
+    assistant, not by an independent reviewer. The three statements of version 1.2 (qsym_a_primary, class_sum_first_primary,
+    class_sum_second_primary) were checked the same way. This is an AI review: no external human referee has reviewed
+    the paper or the formalization.'
 alignment:
   namespace: QuarticGauss
   statements:
@@ -209,5 +217,17 @@ alignment:
     status: proved
   - source: Theorem A, second identity, for the actual Gauss sums (Proposition 4.1 as a hypothesis)
     lean: QuarticGauss.class_sum_second
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Proposition 4.1: (a/c)_4 = i^{Q+1} for c primary, from quartic reciprocity'
+    lean: QuarticGauss.qsym_a_primary
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: Theorem A, first identity, for primary c
+    lean: QuarticGauss.class_sum_first_primary
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: Theorem A, second identity, for primary c
+    lean: QuarticGauss.class_sum_second_primary
     module: QuarticGauss.Challenge
     status: proved

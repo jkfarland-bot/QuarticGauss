@@ -25,4 +25,6 @@ Part 2 computes the definitions of `QuarticGauss/SplitPrime.lean` literally, for
 - `g4_eq_gaussSum`, `g4_twist` (six `r`) and `g4_star` for the six numerators prime to `c`;
 - `class_sum_first` and `class_sum_second` at the eight `c` with `p ≡ 5 (mod 8)` that satisfy the two hypotheses `(2/c)₄ = i` and `(a/c)₄ = i^{Q+1}` (checked), for `m ∈ {1, 3, -5, 7}` and `n ∈ {-1, 0, 1, 2}`.
 
-Usage: `python3 quarticgauss_check.py [bound1] [bound2]`, defaults 1200 and 110.
+Part 3 (version 1.2) checks `qsym_a_primary` in exact arithmetic: `(a/c)₄ = i^((p-1)/4 + 1)` at every `c = a + bi` with `a² + b² = p ≡ 5 (mod 8)` prime, `p < 2000`, `b` even and `a ≡ 3 (mod 4)` (156 elements `c`). The two `_primary` class-sum theorems combine this with `class_sum_first` and `class_sum_second`, which Part 2 checks.
+
+Usage: `python3 quarticgauss_check.py [bound1] [bound2] [bound3]`, defaults 1200, 110 and 2000.

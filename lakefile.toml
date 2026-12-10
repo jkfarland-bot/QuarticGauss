@@ -1,5 +1,5 @@
 name = "QuarticGauss"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["QuarticGauss", "Challenge", "Solution"]
 
 [[require]]
@@ -17,3 +17,8 @@ roots = ["QuarticGauss.Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["QuarticGauss.Solution"]
+
+[[require]]
+name = "Reciprocity"
+git = "https://github.com/jkfarland-bot/Reciprocity"
+rev = "7acf8924f521e2fd175d8c5dcffd647a769a55f9"

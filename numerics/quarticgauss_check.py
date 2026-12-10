@@ -247,3 +247,25 @@ print(f"OK  the SplitPrime definitions computed literally (symbol by divisibilit
       f"for all {tested} choices of c = a + bi with a^2 + b^2 = p, p = 1 mod 4 prime, p < {BOUND2}: residue system, character, "
       f"symbol values at i and -1, multiplicativity, conjugate prime, g4 as a sum over ZMod p, g4 = conj((2a nu/c)_4) tau, "
       f"twist rule, conjugation rule, and both class-sum identities at the {pinned} pinned c with (a/c)_4 = i^(Q+1), m in {{1, 3, -5, 7}}, n in {{-1, 0, 1, 2}}")
+
+# ---------------------------------------------------------------------------------------------
+# Part 3 (version 1.2): the reciprocity value, now proved from Reciprocity. For every c = a + bi
+# with a^2 + b^2 = p, p = 5 mod 8 prime, p < BOUND3, b even and a = 3 mod 4 (two such c per p):
+# qsym_a_primary, (a/c)_4 = i^((p-1)/4 + 1), with the symbol by divisibility in Z[i] (exact).
+BOUND3 = int(sys.argv[3]) if len(sys.argv) > 3 else 2000
+count3 = 0
+for p in range(13, BOUND3):
+    if not (is_prime(p) and p % 8 == 5):
+        continue
+    for a in range(-p, p + 1):
+        b2 = p - a * a
+        if b2 < 0:
+            continue
+        b = int(round(math.sqrt(b2)))
+        if b * b != b2:
+            continue
+        for bb in {b, -b}:
+            if bb % 2 == 0 and a % 4 == 3:
+                assert qsym_def((a, bb), (a, 0), p) == I ** ((((p - 1) // 4) + 1) % 4)
+                count3 += 1
+print(f"OK  qsym_a_primary: (a/c)_4 = i^((p-1)/4 + 1) at all {count3} primary c = a + bi of prime norm p = 5 mod 8, p < {BOUND3}")

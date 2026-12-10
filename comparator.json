@@ -23,7 +23,10 @@
     "QuarticGauss.g4_twist",
     "QuarticGauss.g4_star",
     "QuarticGauss.class_sum_first",
-    "QuarticGauss.class_sum_second"
+    "QuarticGauss.class_sum_second",
+    "QuarticGauss.qsym_a_primary",
+    "QuarticGauss.class_sum_first_primary",
+    "QuarticGauss.class_sum_second_primary"
   ],
   "definition_names": [],
   "permitted_axioms": [
