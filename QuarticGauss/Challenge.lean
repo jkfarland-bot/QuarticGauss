@@ -242,4 +242,60 @@ theorem class_sum_second_primary {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab 
             ((((⟨a, -b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n) := by
   sorry
 
+/-- **The Jacobi sum of the pinned character.** For `p ≡ 5 (mod 8)` and a quartic character `χ` of
+`ZMod p` with `χ(2) = i`, the Jacobi sum `J(χ, χ)` is `a + bi` with `a² + b² = p`, it induces `χ`
+(`χ(n) = (n/J)₄`), and `a ≡ 3 (mod 4)`, `b ≡ 6 (mod 8)`. -/
+theorem jacobiSum_pinned {p : ℕ} [hp : Fact p.Prime] (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ)
+    (hχ4 : χ ^ 4 = 1) (hχ2 : χ 2 = I) :
+    ∃ a b : ℤ, a ^ 2 + b ^ 2 = p ∧ jacobiSum χ χ = ((⟨a, b⟩ : GaussianInt) : ℂ) ∧
+      (∀ n : ℤ, χ n = qsym ⟨a, b⟩ n) ∧ a % 4 = 3 ∧ b % 8 = 6 := by
+  sorry
+
+/-- **Item 1.** The Jacobi sum `J(χ, χ) = a + bi` of the pinned quartic character is a prime of norm
+`p` that induces `χ`: `a² + b² = p` and `χ(n) = (n/J)₄` for every integer `n`. -/
+theorem jacobiSum_induces {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ) (hχ4 : χ ^ 4 = 1)
+    (hχ2 : χ 2 = I) (hJ : jacobiSum χ χ = ((⟨a, b⟩ : GaussianInt) : ℂ)) :
+    a ^ 2 + b ^ 2 = p ∧ ∀ n : ℤ, χ n = qsym ⟨a, b⟩ n := by
+  sorry
+
+/-- **Item 2.** `Re J(χ, χ) ≡ 3 (mod 4)`. -/
+theorem jacobiSum_re_mod_four {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ) (hχ4 : χ ^ 4 = 1)
+    (hχ2 : χ 2 = I) (hJ : jacobiSum χ χ = ((⟨a, b⟩ : GaussianInt) : ℂ)) :
+    a % 4 = 3 := by
+  sorry
+
+/-- **Item 3.** `Im J(χ, χ) ≡ 6 (mod 8)`. -/
+theorem jacobiSum_im_mod_eight {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ) (hχ4 : χ ^ 4 = 1)
+    (hχ2 : χ 2 = I) (hJ : jacobiSum χ χ = ((⟨a, b⟩ : GaussianInt) : ℂ)) :
+    b % 8 = 6 := by
+  sorry
+
+/-- **Theorem A, first identity, for the Jacobi sum.** For `p ≡ 5 (mod 8)`, `χ` quartic with
+`χ(2) = i` and `J(χ, χ) = a + bi`: the first class-sum identity at `c = J`. -/
+theorem class_sum_first_jacobi {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ) (hχ4 : χ ^ 4 = 1)
+    (hχ2 : χ 2 = I) (hJ : jacobiSum χ χ = ((⟨a, b⟩ : GaussianInt) : ℂ)) {m : ℤ} (hm : ¬ (p : ℤ) ∣ m) (n : ℤ) :
+    gaussSum χ ZMod.stdAddChar / (Real.sqrt p : ℂ) *
+        ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n * qsym ⟨a, b⟩ m =
+      -(1 / 2) *
+        ((g4 ⟨a, b⟩ (⟨0, -1⟩ * m ^ 3) / (Real.sqrt p : ℂ) -
+              I * (g4 ⟨a, b⟩ (8 * (⟨0, -1⟩ * m ^ 3)) / (Real.sqrt p : ℂ))) *
+            ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n +
+          (g4 ⟨a, -b⟩ (⟨0, -1⟩ * m ^ 3) / (Real.sqrt p : ℂ) -
+              I * (g4 ⟨a, -b⟩ (8 * (⟨0, -1⟩ * m ^ 3)) / (Real.sqrt p : ℂ))) *
+            ((((⟨a, -b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n) := by
+  sorry
+
+/-- **Theorem A, second identity, for the Jacobi sum.** For `p ≡ 5 (mod 8)`, `χ` quartic with
+`χ(2) = i` and `J(χ, χ) = a + bi`: the second class-sum identity at `c = J`. -/
+theorem class_sum_second_jacobi {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hp8 : p % 8 = 5) (χ : MulChar (ZMod p) ℂ) (hχ4 : χ ^ 4 = 1)
+    (hχ2 : χ 2 = I) (hJ : jacobiSum χ χ = ((⟨a, b⟩ : GaussianInt) : ℂ)) (n : ℤ) :
+    (((-1) ^ ((p - 5) / 8) *
+        (gaussSum χ ZMod.stdAddChar / (Real.sqrt p : ℂ) *
+          ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n).re : ℝ) : ℂ) =
+      1 / (2 * I) *
+        (g4 ⟨a, b⟩ 1 / (Real.sqrt p : ℂ) * ((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n +
+          g4 ⟨a, -b⟩ 1 / (Real.sqrt p : ℂ) *
+            ((((⟨a, -b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n) := by
+  sorry
+
 end QuarticGauss

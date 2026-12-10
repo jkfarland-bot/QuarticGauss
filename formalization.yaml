@@ -15,7 +15,10 @@ project:
     c'' in {c, conj c} with the numerators -i m^3, -8i m^3 and 1. The earlier statements remain: the trace identity,
     the dictionary for Gauss sums over ZMod p, the normalization arithmetic, and the algebraic reductions. Version
     1.2 depends on the Reciprocity development, which proves quartic reciprocity over Z[i]: it proves (a/c)_4 =
-    i^{Q+1} for c primary (b even, a = 3 mod 4), and both class-sum identities for primary c without that hypothesis.'
+    i^{Q+1} for c primary (b even, a = 3 mod 4), and both class-sum identities for primary c without that hypothesis.
+    For p = 5 mod 8 and chi quartic with chi(2) = i it proves that the Jacobi sum J(chi, chi) = a + bi has a^2 +
+    b^2 = p, induces chi, and has a = 3 mod 4 and b = 6 mod 8, and both class-sum identities at c = J(chi, chi)
+    with hypotheses only on p and chi.'
   authors:
   - Joseph S. Farland
   license: Apache-2.0
@@ -73,8 +76,9 @@ status:
     the twist rule and the conjugation rule of Section 2.3, Proposition 4.2, Propositions 5.1 and 5.2, and both
     identities of Theorem A for the actual Gauss sums, with (a/c)_4 = i^{Q+1} as a hypothesis, and, through the
     Reciprocity dependency, Proposition 4.1 ((a/c)_4 = i^{Q+1} for c primary) and both identities for primary c
-    without that hypothesis. Not formalized: the facts about the Jacobi sum (J(chi, chi) is the prime c that induces
-    chi, with a = 3 mod 4, b = 6 mod 8), which the formal statements do not use.'
+    without that hypothesis; and the facts about the Jacobi sum (J(chi, chi) is the prime c that induces chi, with
+    a = 3 mod 4, b = 6 mod 8), with Theorem A at c = J(chi, chi). Not formalized: Proposition 4.1 in the paper''s
+    form -i^{(a^2-1)/4} (the Lean statements use i^{Q+1}, equal by chi_a_eq).'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -113,7 +117,7 @@ review:
   - Joseph S. Farland
   - Claude Sonnet (Anthropic), independent instance, 2026-12-08
   notes: 'The definitions in QuarticGauss/Challenge.lean are copied verbatim from the development. Comparator checks
-    the 25 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
+    the 31 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
     use it; comparator.json lists no definition targets. The script numerics/quarticgauss_check.py checks the statements
     on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 the 10 statements
@@ -126,8 +130,8 @@ review:
     qsym_I, qsym_neg_one, qsym_star, g4_eq_gaussSum, g4_twist, g4_star, class_sum_first, class_sum_second), with
     the definitions etilde, qexp, qsym and g4, were checked against the paper and the numerics by the author''s
     assistant, not by an independent reviewer. The three statements of version 1.2 (qsym_a_primary, class_sum_first_primary,
-    class_sum_second_primary) were checked the same way. This is an AI review: no external human referee has reviewed
-    the paper or the formalization.'
+    class_sum_second_primary) were checked the same way, as were the six Jacobi-sum statements of version 1.2. This
+    is an AI review: no external human referee has reviewed the paper or the formalization.'
 alignment:
   namespace: QuarticGauss
   statements:
@@ -229,5 +233,29 @@ alignment:
     status: proved
   - source: Theorem A, second identity, for primary c
     lean: QuarticGauss.class_sum_second_primary
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Section 2: J(chi, chi) = a + bi induces chi, with a = 3 mod 4 and b = 6 mod 8'
+    lean: QuarticGauss.jacobiSum_pinned
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Section 2: J(chi, chi) is a prime of norm p that induces chi'
+    lean: QuarticGauss.jacobiSum_induces
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Section 2: Re J(chi, chi) = 3 mod 4'
+    lean: QuarticGauss.jacobiSum_re_mod_four
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Section 2: Im J(chi, chi) = 6 mod 8'
+    lean: QuarticGauss.jacobiSum_im_mod_eight
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: Theorem A, first identity, at c = J(chi, chi)
+    lean: QuarticGauss.class_sum_first_jacobi
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: Theorem A, second identity, at c = J(chi, chi)
+    lean: QuarticGauss.class_sum_second_jacobi
     module: QuarticGauss.Challenge
     status: proved

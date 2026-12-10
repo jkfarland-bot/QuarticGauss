@@ -26,7 +26,13 @@
     "QuarticGauss.class_sum_second",
     "QuarticGauss.qsym_a_primary",
     "QuarticGauss.class_sum_first_primary",
-    "QuarticGauss.class_sum_second_primary"
+    "QuarticGauss.class_sum_second_primary",
+    "QuarticGauss.jacobiSum_pinned",
+    "QuarticGauss.jacobiSum_induces",
+    "QuarticGauss.jacobiSum_re_mod_four",
+    "QuarticGauss.jacobiSum_im_mod_eight",
+    "QuarticGauss.class_sum_first_jacobi",
+    "QuarticGauss.class_sum_second_jacobi"
   ],
   "definition_names": [],
   "permitted_axioms": [

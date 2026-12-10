@@ -45,6 +45,14 @@ The reciprocity value (`QuarticGauss/Bridge.lean`, version 1.2). The package dep
 - `qsym_a_primary`: `(a/c)₄ = i^((p-1)/4 + 1)`.
 - `class_sum_first_primary`, `class_sum_second_primary`: the two identities of Theorem A, as `class_sum_first` and `class_sum_second`, with the hypothesis on `(a/c)₄` replaced by `b` even and `a ≡ 3 (mod 4)`. With these, Theorem A is proved in Lean with no hypothesis beyond the pinning `(2/c)₄ = i` and the normalization of `c`.
 
+The Jacobi sum (`QuarticGauss/JacobiPinned.lean`, version 1.2). For `p ≡ 5 (mod 8)` prime and a quartic character `χ` of `ZMod p` (`χ⁴ = 1`) with `χ(2) = i`, with values in `ℂ`:
+
+- `jacobiSum_pinned`: `J(χ, χ) = a + bi` for some integers with `a² + b² = p`, `χ(n) = (n/(a+bi))₄` for every integer `n`, `a ≡ 3 (mod 4)` and `b ≡ 6 (mod 8)`.
+- `jacobiSum_induces`, `jacobiSum_re_mod_four`, `jacobiSum_im_mod_eight`: the same three facts, each for given `a`, `b` with `J(χ, χ) = a + bi`.
+- `class_sum_first_jacobi`, `class_sum_second_jacobi`: the two identities of Theorem A at `c = J(χ, χ)`, with hypotheses only on `p` and `χ`. This is Theorem A as the paper states it.
+
+The proof: `χ` is induced by a prime `π` of norm `p` with `Im π` even or by its conjugate (a generator of `(ZMod p)ˣ`, and `χ(2) = i` rules out the characters of order 1 and 2); `J = ±π` (Reciprocity); pairing `t` with `1 - t` gives `J ≡ 1 (mod 2 + 2i)` when `χ(2) = i`, so `J` is primary; and `(2/J)₄ = i^(ab/2) = i` (Reciprocity) gives `a ≡ 3 (mod 4)` and `b ≡ 6 (mod 8)`.
+
 Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`.
 
 ```
@@ -54,10 +62,10 @@ bash scripts/verify-comparator.sh
 python3 numerics/quarticgauss_check.py
 ```
 
-`QuarticGauss/Challenge.lean` imports only Mathlib, restates the four definitions verbatim and states the 25 theorems; `QuarticGauss/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 25 theorems listed in `comparator.json`, with the definitions their statements use, against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
+`QuarticGauss/Challenge.lean` imports only Mathlib, restates the four definitions verbatim and states the 31 theorems; `QuarticGauss/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 31 theorems listed in `comparator.json`, with the definitions their statements use, against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
 
 The script in `numerics/` checks the statements on examples; `numerics/README.md` says what each check tests, over what range, and whether it is exact or floating point. It is not part of the formal verification.
 
 ## AI assistance
 
-The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the 10 Challenge statements of version 1.0.0 with the companion paper on 8 December 2026; its report is `review/challenge_review_2026-12-08.md`. The twelve statements and four definitions added in version 1.1.0, after Palomar's review of 9 December 2026, and the three statements added in version 1.2.0 were not reviewed independently. No external human reviewer has checked the formalization.
+The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the 10 Challenge statements of version 1.0.0 with the companion paper on 8 December 2026; its report is `review/challenge_review_2026-12-08.md`. The twelve statements and four definitions added in version 1.1.0, after Palomar's review of 9 December 2026, and the nine statements added in version 1.2.0 were not reviewed independently. No external human reviewer has checked the formalization.
