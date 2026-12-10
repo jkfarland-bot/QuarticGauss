@@ -41,7 +41,7 @@ sources:
   authors:
   - Joseph S. Farland
   type: article
-  location: 'Companion paper, Zenodo (2026), doi:10.5281/zenodo.24988607 (all versions; v1.0 is doi:10.5281/zenodo.24988608).
+  location: 'Companion paper, Zenodo (2026), doi:10.5281/zenodo.24988607 (all versions; v1.1 is doi:10.5281/zenodo.25059855).
     Title: Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in
     Lean.'
   relationship: formalizes
