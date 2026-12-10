@@ -53,6 +53,10 @@ The Jacobi sum (`QuarticGauss/JacobiPinned.lean`, version 1.2). For `p ≡ 5 (mo
 
 The proof: `χ` is induced by a prime `π` of norm `p` with `Im π` even or by its conjugate (a generator of `(ZMod p)ˣ`, and `χ(2) = i` rules out the characters of order 1 and 2); `J = ±π` (Reciprocity); pairing `t` with `1 - t` gives `J ≡ 1 (mod 2 + 2i)` when `χ(2) = i`, so `J` is primary; and `(2/J)₄ = i^(ab/2) = i` (Reciprocity) gives `a ≡ 3 (mod 4)` and `b ≡ 6 (mod 8)`.
 
+The square of the Gauss sum (`QuarticGauss/GaussSquare.lean`, version 1.2). For `c = a + bi` primary (`b` even, `a + b ≡ 1 (mod 4)`) of prime norm `p`:
+
+- `g4_sq`: `(g₄(1, c)/√p)² = -c/√p`, that is `g̃(c)² = -c/|c|`. This is the input that SignCollapse takes as a hypothesis for primes of degree one; here it holds for the actual Gauss sums. The proof uses the dictionary `g₄(1, c) = conj(χ(2a)) τ(χ)`, `τ(χ)² = J(χ, χ) τ(χ²)` (Mathlib), that `χ²` is the Legendre symbol, Gauss's theorem `τ(χ²) = √p` (Reciprocity), `χ(a)² = 1`, `χ(2)² = (2/p)`, and `J(χ, χ) = ∓c` from the congruence `J ≡ p - 3 + χ(1/2)² (mod 2 + 2i)`.
+
 Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`.
 
 ```
@@ -62,10 +66,10 @@ bash scripts/verify-comparator.sh
 python3 numerics/quarticgauss_check.py
 ```
 
-`QuarticGauss/Challenge.lean` imports only Mathlib, restates the four definitions verbatim and states the 31 theorems; `QuarticGauss/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 31 theorems listed in `comparator.json`, with the definitions their statements use, against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
+`QuarticGauss/Challenge.lean` imports only Mathlib, restates the four definitions verbatim and states the 32 theorems; `QuarticGauss/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 32 theorems listed in `comparator.json`, with the definitions their statements use, against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
 
 The script in `numerics/` checks the statements on examples; `numerics/README.md` says what each check tests, over what range, and whether it is exact or floating point. It is not part of the formal verification.
 
 ## AI assistance
 
-The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the 10 Challenge statements of version 1.0.0 with the companion paper on 8 December 2026; its report is `review/challenge_review_2026-12-08.md`. The twelve statements and four definitions added in version 1.1.0, after Palomar's review of 9 December 2026, and the nine statements added in version 1.2.0 were not reviewed independently. No external human reviewer has checked the formalization.
+The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the 10 Challenge statements of version 1.0.0 with the companion paper on 8 December 2026; its report is `review/challenge_review_2026-12-08.md`. The twelve statements and four definitions added in version 1.1.0, after Palomar's review of 9 December 2026, and the ten statements added in version 1.2.0 were not reviewed independently. No external human reviewer has checked the formalization.

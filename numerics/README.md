@@ -29,4 +29,6 @@ Part 3 (version 1.2) checks `qsym_a_primary` in exact arithmetic: `(a/c)₄ = i^
 
 The statements of `QuarticGauss/JacobiPinned.lean` are checked in Part 1, which computes `χ` from a primitive root with `χ(2) = i`, the Jacobi sum `J` and the symbol modulo `J` at each prime: `J = a + bi` with `a² + b² = p`, `a ≡ 3 (mod 4)`, `b ≡ 6 (mod 8)` and `(x/J)₄ = χ(x)` for `1 ≤ x < p`, and both class-sum identities at `c = J`.
 
-Usage: `python3 quarticgauss_check.py [bound1] [bound2] [bound3]`, defaults 1200, 110 and 2000.
+Part 4 (version 1.2) checks `g4_sq`: `(g₄(1, c)/√p)² = -c/|c|` at every primary `c = a + bi` (`b` even, `a + b ≡ 1 (mod 4)`) of prime norm `p ≡ 1 (mod 4)`, `p < 600` (102 elements `c`), with `g₄(1, c)` as the sum over `t mod p` of `(t/c)₄ e(2at/p)`, in double precision with tolerance `1e-8`.
+
+Usage: `python3 quarticgauss_check.py [bound1] [bound2] [bound3] [bound4]`, defaults 1200, 110, 2000 and 600.

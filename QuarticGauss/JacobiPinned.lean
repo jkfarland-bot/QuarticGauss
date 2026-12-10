@@ -105,6 +105,73 @@ theorem jacobiSum_sub_one_dvd {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a
     rw [show p - 3 = p - 5 + 2 by omega]; push_cast; ring
   rw [e, map_add, map_sum, hsum, zero_add, hmk8 _ e8]
 
+/-- **`J ≡ p - 3 + χ(1/2)² (mod 2 + 2i)`**, by pairing `t` with `1 - t`. -/
+theorem jacobiSum_congr {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p)
+    (hp2 : p ≠ 2) {χ : MulChar (ZMod p) GaussianInt} (hχ : ∀ n : ℤ, χ n = qres ⟨a, b⟩ n) :
+    (⟨2, 2⟩ : GaussianInt) ∣ jacobiSum χ χ - (((p - 3 : ℕ) : GaussianInt) + χ ((2 : ZMod p)⁻¹) ^ 2) := by
+  classical
+  set I8 := Ideal.span {(⟨2, 2⟩ : GaussianInt)}
+  set mk := Ideal.Quotient.mk I8
+  have h2z : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod hp2
+  set h : ZMod p := (2 : ZMod p)⁻¹
+  have h2h : (2 : ZMod p) * h = 1 := mul_inv_cancel₀ h2z
+  have hh : 1 - h = h := by linear_combination -h2h
+  have hh0 : h ≠ 0 := inv_ne_zero h2z
+  have hh1 : h ≠ 1 := fun e => by
+    rw [e, mul_one] at h2h
+    have : (1 : ZMod p) = 0 := by linear_combination h2h
+    exact one_ne_zero this
+  have h01 : (0 : ZMod p) ≠ 1 := zero_ne_one
+  set F : ZMod p → GaussianInt := fun x => χ x * χ (1 - x)
+  set S := ((univ.erase h).erase 0).erase 1
+  have memS : ∀ x, x ∈ S ↔ x ≠ 1 ∧ x ≠ 0 ∧ x ≠ h := fun x => by simp [S]
+  have hunit : ∀ x ∈ S, ∃ k : ℕ, F x = gi ^ k := by
+    intro x hx
+    obtain ⟨hx1, hx0, -⟩ := (memS x).mp hx
+    obtain ⟨k, hk⟩ := chi_eq_pow hab hp2 hχ hx0
+    obtain ⟨j, hj⟩ := chi_eq_pow hab hp2 hχ (sub_ne_zero.mpr (Ne.symm hx1))
+    exact ⟨k + j, by simp only [F, hk, hj, pow_add]⟩
+  have hmk8 : ∀ z : GaussianInt, (⟨2, 2⟩ : GaussianInt) ∣ z → mk z = 0 := fun z hz =>
+    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton.mpr hz)
+  have hsum : ∑ x ∈ S, mk (F x - 1) = 0 := by
+    refine Finset.sum_involution (fun x _ => 1 - x) ?_ ?_ ?_ ?_
+    · intro x hx
+      have e : F (1 - x) = F x := by simp only [F, sub_sub_cancel]; ring
+      rw [e, ← map_add]
+      apply hmk8
+      obtain ⟨k, hk⟩ := hunit x hx
+      obtain ⟨c, hc⟩ := one_add_gi_dvd_gi_pow_sub_one k
+      exact ⟨c, by rw [hk, show gi ^ k - 1 + (gi ^ k - 1) = 2 * (gi ^ k - 1) by ring, hc]; ext <;> simp <;> ring⟩
+    · intro x hx _ hne
+      apply ((memS x).mp hx).2.2
+      have : (2 : ZMod p) * x = 1 := by linear_combination -hne
+      exact eq_inv_of_mul_eq_one_right this
+    · intro x hx
+      obtain ⟨hx1, hx0, hxh⟩ := (memS x).mp hx
+      refine (memS _).mpr ⟨fun e => hx0 (by linear_combination -e), fun e => hx1 (by linear_combination -e),
+        fun e => hxh (by linear_combination -e + hh)⟩
+    · intro x _
+      ring
+  have hcard : S.card = p - 3 := by
+    simp only [S]
+    rw [card_erase_of_mem (by simp [hh1.symm, h01.symm]), card_erase_of_mem (by simp [hh0.symm]),
+      card_erase_of_mem (mem_univ _), card_univ, ZMod.card]
+    omega
+  have hJ : jacobiSum χ χ = F h + F 0 + F 1 + ∑ x ∈ S, F x := by
+    unfold jacobiSum
+    rw [← add_sum_erase _ _ (mem_univ h), ← add_sum_erase _ _ (mem_erase.mpr ⟨Ne.symm hh0, mem_univ _⟩),
+      ← add_sum_erase _ _ (mem_erase.mpr ⟨Ne.symm h01, mem_erase.mpr ⟨Ne.symm hh1, mem_univ _⟩⟩)]
+    simp only [F]
+    ring
+  have hF0 : F 0 = 0 := by simp [F, MulChar.map_zero]
+  have hF1 : F 1 = 0 := by simp [F, MulChar.map_zero]
+  have hFh : F h = χ h ^ 2 := by simp only [F, hh, sq]
+  have hSF : ∑ x ∈ S, F x = ∑ x ∈ S, (F x - 1) + ((p - 3 : ℕ) : GaussianInt) := by
+    rw [sum_sub_distrib, sum_const, hcard, nsmul_eq_mul, mul_one]; ring
+  rw [← Ideal.mem_span_singleton, ← Ideal.Quotient.eq_zero_iff_mem, hJ, hF0, hF1, hFh, hSF]
+  rw [show χ h ^ 2 + 0 + 0 + (∑ x ∈ S, (F x - 1) + ((p - 3 : ℕ) : GaussianInt)) -
+      (((p - 3 : ℕ) : GaussianInt) + χ h ^ 2) = ∑ x ∈ S, (F x - 1) by ring, map_sum, hsum]
+
 theorem I_ne_one' : I ≠ 1 := fun h => by simpa using congrArg Complex.im h
 
 theorem I_ne_neg_one' : I ≠ -1 := fun h => by simpa using congrArg Complex.im h

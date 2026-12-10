@@ -32,7 +32,8 @@
     "QuarticGauss.jacobiSum_re_mod_four",
     "QuarticGauss.jacobiSum_im_mod_eight",
     "QuarticGauss.class_sum_first_jacobi",
-    "QuarticGauss.class_sum_second_jacobi"
+    "QuarticGauss.class_sum_second_jacobi",
+    "QuarticGauss.g4_sq"
   ],
   "definition_names": [],
   "permitted_axioms": [

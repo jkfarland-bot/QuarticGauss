@@ -269,3 +269,28 @@ for p in range(13, BOUND3):
                 assert qsym_def((a, bb), (a, 0), p) == I ** ((((p - 1) // 4) + 1) % 4)
                 count3 += 1
 print(f"OK  qsym_a_primary: (a/c)_4 = i^((p-1)/4 + 1) at all {count3} primary c = a + bi of prime norm p = 5 mod 8, p < {BOUND3}")
+
+# ---------------------------------------------------------------------------------------------
+# Part 4 (version 1.2): g4_sq, (g4(1, c)/sqrt p)^2 = -c/|c| at every primary c = a + bi
+# (b even, a + b = 1 mod 4) of prime norm p = 1 mod 4, p < BOUND4. The symbol by divisibility in
+# Z[i] (exact); g4(1, c) as the sum over t mod p of (t/c)_4 e(2at/p) (g4_eq_sum, Lemma 3.1);
+# double precision, tolerance 1e-8.
+BOUND4 = int(sys.argv[4]) if len(sys.argv) > 4 else 600
+count4 = 0
+for p in range(5, BOUND4):
+    if not (is_prime(p) and p % 4 == 1):
+        continue
+    for a in range(-p, p + 1):
+        b2 = p - a * a
+        if b2 < 0:
+            continue
+        b = int(round(math.sqrt(b2)))
+        if b * b != b2:
+            continue
+        for bb in {b, -b}:
+            if bb % 2 == 0 and (a + bb) % 4 == 1:
+                g = sum(qsym_def((a, bb), (t, 0), p) * e(2 * a * t / p) for t in range(p))
+                c = complex(a, bb)
+                assert abs((g / math.sqrt(p)) ** 2 + c / abs(c)) < 1e-8
+                count4 += 1
+print(f"OK  g4_sq: (g4(1, c)/sqrt p)^2 = -c/|c| at all {count4} primary c = a + bi of prime norm p = 1 mod 4, p < {BOUND4}")

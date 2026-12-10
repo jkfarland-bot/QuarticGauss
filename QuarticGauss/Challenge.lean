@@ -298,4 +298,11 @@ theorem class_sum_second_jacobi {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hp8 :
             ((((⟨a, -b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) ^ n) := by
   sorry
 
+/-- **The square of the normalized Gauss sum.** For `c = a + bi` primary (`b` even,
+`a + b ≡ 1 (mod 4)`) of prime norm `p`: `(g₄(1, c)/√p)² = -c/√p`, that is `g̃(c)² = -c/|c|`. -/
+theorem g4_sq {p : ℕ} [hp : Fact p.Prime] {a b : ℤ} (hab : a ^ 2 + b ^ 2 = p) (hb : 2 ∣ b)
+    (hpa : (a + b) % 4 = 1) :
+    (g4 ⟨a, b⟩ 1 / (Real.sqrt p : ℂ)) ^ 2 = -((((⟨a, b⟩ : GaussianInt)) : ℂ) / (Real.sqrt p : ℂ)) := by
+  sorry
+
 end QuarticGauss
