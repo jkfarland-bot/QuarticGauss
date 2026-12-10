@@ -19,7 +19,10 @@ project:
     primary c without that hypothesis. For p = 5 mod 8 and chi quartic with chi(2) = i it proves that the Jacobi
     sum J(chi, chi) = a + bi has a^2 + b^2 = p, induces chi, and has a = 3 mod 4 and b = 6 mod 8, and both class-sum
     identities at c = J(chi, chi) with hypotheses only on p and chi. Finally it proves g4(1, c)^2/p = -c/|c| for
-    every primary c of prime norm, using Gauss''s theorem on the sign of the quadratic Gauss sum from those files.'
+    every primary c of prime norm, using Gauss''s theorem on the sign of the quadratic Gauss sum from those files.
+    The twelve statements of those files (quartic reciprocity with its supplements, the rational laws, and Gauss''s
+    theorem on the sign of the quadratic Gauss sum) are also stated in QuarticGauss/Challenge.lean, in the namespace
+    Reciprocity, so that comparator checks them with the rest.'
   authors:
   - Joseph S. Farland
   license: Apache-2.0
@@ -81,7 +84,8 @@ status:
     c without that hypothesis; and the facts about the Jacobi sum (J(chi, chi) is the prime c that induces chi,
     with a = 3 mod 4, b = 6 mod 8), with Theorem A at c = J(chi, chi); and g~(c)^2 = -c/|c| at primary primes of
     degree one, the input that SignCollapse assumes. Proposition 4.1 in the paper''s form -i^{(a^2-1)/4} follows
-    from qsym_a_primary and chi_a_eq (the Lean statements use i^{Q+1}).'
+    from qsym_a_primary and chi_a_eq (the Lean statements use i^{Q+1}). Also formalized and checked by comparator:
+    the twelve Reciprocity statements (Theorems A and B of the Reciprocity companion paper).'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -268,5 +272,53 @@ alignment:
     status: proved
   - source: g~(c)^2 = -c/|c| at a primary prime of degree one (the input of SignCollapse)
     lean: QuarticGauss.g4_sq
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Proposition 2.1, Euler''s criterion for (./pi)_4'
+    lean: Reciprocity.qres_euler
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Proposition 2.1, multiplicativity of (./pi)_4'
+    lean: Reciprocity.qres_mul
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Theorem A(2), (-1/pi)_4 = (-1)^((p-1)/4)'
+    lean: Reciprocity.qres_neg_one
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Proposition 3.1, the character chi and J(chi, chi) = +-pi'
+    lean: Reciprocity.jacobiSum_qchar
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Proposition 4.1(1), the rational law for q = 3 mod 4'
+    lean: Reciprocity.qres_inert
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Proposition 4.1(2), the rational law for q = 1 mod 4'
+    lean: Reciprocity.qres_split
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Theorem A(3), the value of (a/pi)_4'
+    lean: Reciprocity.qres_a
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Theorem A(3), the value of (a/pi)_4 for p = 5 mod 8'
+    lean: Reciprocity.qres_a_pinned
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Theorem A(2), the supplement for 1 + i'
+    lean: Reciprocity.qres_one_add_gi
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Theorem A(2), the supplement for 2'
+    lean: Reciprocity.qres_two
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Theorem A(1), the quartic reciprocity law'
+    lean: Reciprocity.qres_reciprocity
+    module: QuarticGauss.Challenge
+    status: proved
+  - source: 'Reciprocity companion paper: Theorem B, the sign of the quadratic Gauss sum'
+    lean: Reciprocity.gaussSum_quadraticChar
     module: QuarticGauss.Challenge
     status: proved

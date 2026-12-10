@@ -33,7 +33,19 @@
     "QuarticGauss.jacobiSum_im_mod_eight",
     "QuarticGauss.class_sum_first_jacobi",
     "QuarticGauss.class_sum_second_jacobi",
-    "QuarticGauss.g4_sq"
+    "QuarticGauss.g4_sq",
+    "Reciprocity.qres_euler",
+    "Reciprocity.qres_mul",
+    "Reciprocity.qres_neg_one",
+    "Reciprocity.jacobiSum_qchar",
+    "Reciprocity.qres_inert",
+    "Reciprocity.qres_split",
+    "Reciprocity.qres_a",
+    "Reciprocity.qres_a_pinned",
+    "Reciprocity.qres_one_add_gi",
+    "Reciprocity.qres_two",
+    "Reciprocity.qres_reciprocity",
+    "Reciprocity.gaussSum_quadraticChar"
   ],
   "definition_names": [],
   "permitted_axioms": [
