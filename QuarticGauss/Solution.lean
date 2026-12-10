@@ -9,7 +9,9 @@ public section
 
 Every statement of `QuarticGauss/Challenge.lean` is proved, with the same name and type, in the
 development `QuarticGauss/` that this module imports: `Dictionary.lean` (the dictionary with
-Dirichlet Gauss sums), `Norm.lean` (the normalization) and `Reduce.lean` (the class sums).
+Dirichlet Gauss sums), `Norm.lean` (the normalization), `Reduce.lean` (the algebraic core of the
+class sums) and `SplitPrime.lean` (the residue symbol and the Gauss sums over `ℤ[i]` at a split prime,
+and the class sums for them).
 -/
 
 open Complex ComplexConjugate Real

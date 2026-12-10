@@ -126,3 +126,124 @@ for p in range(13, BOUND):
         assert abs(lhs - rhs) < 1e-9
     count += 1
 print(f"OK  dictionary, pinned form, chi(a), i^Q, (2/J)_4, the hypotheses of reduce_first and reduce_second, and both class-sum identities at all {count} primes p = 5 mod 8, 13 <= p < {BOUND}")
+
+# ---------------------------------------------------------------------------------------------
+# Part 2: the definitions of QuarticGauss/SplitPrime.lean, computed literally.
+# qsym: the if-chain on c | d^Q - u in Z[i], Q = (N(c) - 1)/4; g4: a sum over one representative
+# of each class of Z[i]/(c), the representatives found by testing divisibility by c over the box
+# 0 <= x, y < p (so not the integers 0..p-1). Exact integer arithmetic for the symbol, floating
+# point (1e-9) for the sums. Every c = a + bi with a^2 + b^2 = p prime, p = 1 mod 4, p < BOUND2,
+# all eight choices of signs and order of (a, b).
+BOUND2 = int(sys.argv[2]) if len(sys.argv) > 2 else 110
+
+def gdiv(c, z, p):
+    """c | z in Z[i], for c of norm p: z conj(c) = 0 mod p."""
+    w = mul(z, (c[0], -c[1]))
+    return w[0] % p == 0 and w[1] % p == 0
+
+def gpow(d, k, p):
+    r, x = (1, 0), (d[0] % p, d[1] % p)
+    while k:
+        if k & 1:
+            r = (mul(r, x)[0] % p, mul(r, x)[1] % p)
+        x = (mul(x, x)[0] % p, mul(x, x)[1] % p)
+        k >>= 1
+    return r
+
+def qsym_def(c, d, p):
+    if gdiv(c, d, p):
+        return 0
+    z = gpow(d, (p - 1) // 4, p)
+    for u, val in (((1, 0), 1), ((0, 1), I), ((-1, 0), -1), ((0, -1), -I)):
+        if gdiv(c, (z[0] - u[0], z[1] - u[1]), p):
+            return val
+    return 0
+
+def etilde(z):
+    return cmath.exp(2j * math.pi * (z + z.conjugate()))
+
+def reps(c, p):
+    out = []
+    for x in range(p):
+        for y in range(p):
+            if not any(gdiv(c, (x - r[0], y - r[1]), p) for r in out):
+                out.append((x, y))
+    return out
+
+def g4_def(c, nu, p, R):
+    s = 0
+    for r in R:
+        z = mul(mul(nu, r), (c[0], -c[1]))
+        s += qsym_def(c, r, p) * etilde(complex(z[0], z[1]) / p)
+    return s
+
+def g4_int(c, nu, p):
+    s = 0
+    for t in range(p):
+        z = mul(mul(nu, (t, 0)), (c[0], -c[1]))
+        s += qsym_def(c, (t, 0), p) * etilde(complex(z[0], z[1]) / p)
+    return s
+
+tested = 0
+pinned = 0
+for p in range(5, BOUND2):
+    if not (is_prime(p) and p % 4 == 1):
+        continue
+    a0 = next(x for x in range(1, p) if math.isqrt(p - x * x) ** 2 == p - x * x)
+    b0 = math.isqrt(p - a0 * a0)
+    for (a, b) in {(sa * x, sb * y) for (x, y) in ((a0, b0), (b0, a0)) for sa in (1, -1) for sb in (1, -1)}:
+        c, cb = (a, b), (a, -b)
+        R = reps(c, p)
+        assert len(R) == p                                                   # |Z[i]/(c)| = p
+        assert all(not gdiv(c, (x - y, 0), p) for x in range(p) for y in range(x))   # residue_bijective
+        chi = {t: qsym_def(c, (t, 0), p) for t in range(p)}
+        tau = sum(chi[t] * e(t / p) for t in range(p))
+        for t in range(1, p):
+            for s2 in range(1, p, max(1, p // 7)):
+                assert chi[t * s2 % p] == chi[t] * chi[s2]                   # character on ZMod p
+        assert qsym_def(c, (0, 1), p) == I ** (((p - 1) // 4) % 4)           # qsym_I
+        assert qsym_def(c, (-1, 0), p) == (-1) ** ((p - 1) // 4)             # qsym_neg_one
+        nus = [(1, 0), (0, 1), (2, -3), (-1, 4), (5, 1), (3, 3)]
+        for d in nus:
+            for d2 in nus:
+                assert qsym_def(c, mul(d, d2), p) == qsym_def(c, d, p) * qsym_def(c, d2, p)   # qsym_mul
+            assert qsym_def(cb, (d[0], -d[1]), p) == complex(qsym_def(c, d, p)).conjugate()    # qsym_star
+        for nu in nus:
+            g = g4_def(c, nu, p, R)
+            assert abs(g - g4_int(c, nu, p)) < 1e-9                          # g4_eq_sum
+            if gdiv(c, nu, p):
+                continue
+            two_a_nu = mul((2 * a, 0), nu)
+            assert abs(g - complex(qsym_def(c, two_a_nu, p)).conjugate() * tau) < 1e-9   # g4_eq_gaussSum
+            for r in nus:
+                if not gdiv(c, r, p):
+                    assert abs(g4_def(c, mul(r, nu), p, R) - complex(qsym_def(c, r, p)).conjugate() * g) < 1e-9  # g4_twist
+            if not gdiv(c, (nu[0], -nu[1]), p):
+                assert abs(g4_def(cb, nu, p, reps(cb, p)) - g4_def(c, (-nu[0], nu[1]), p, R).conjugate()) < 1e-9  # g4_star
+        # class sums (class_sum_first, class_sum_second): the pinned case, p = 5 mod 8, with the
+        # hypotheses (2/c)_4 = i and (a/c)_4 = i^(Q+1) checked
+        Q = (p - 1) // 4
+        if p % 8 == 5 and qsym_def(c, (2, 0), p) == I and qsym_def(c, (a, 0), p) == I ** ((Q + 1) % 4):
+            Rb = reps(cb, p)
+            sp = math.sqrt(p)
+            u, ub = complex(a, b) / sp, complex(a, -b) / sp
+            for m in (1, 3, -5, 7):
+                if m % p == 0:
+                    continue
+                nu = mul((0, -1), (m ** 3, 0))
+                nu8 = mul((8, 0), nu)
+                for n in (-1, 0, 1, 2):
+                    lhs = tau / sp * u ** n * qsym_def(c, (m, 0), p)
+                    rhs = -0.5 * ((g4_def(c, nu, p, R) / sp - I * g4_def(c, nu8, p, R) / sp) * u ** n
+                                  + (g4_def(cb, nu, p, Rb) / sp - I * g4_def(cb, nu8, p, Rb) / sp) * ub ** n)
+                    assert abs(lhs - rhs) < 1e-9
+            for n in (-1, 0, 1, 2):
+                lhs = (-1) ** ((p - 5) // 8) * (tau / sp * u ** n).real
+                rhs = (g4_def(c, (1, 0), p, R) / sp * u ** n + g4_def(cb, (1, 0), p, Rb) / sp * ub ** n) / (2 * I)
+                assert abs(lhs - rhs) < 1e-9
+            pinned += 1
+        tested += 1
+print(f"OK  the SplitPrime definitions computed literally (symbol by divisibility in Z[i], g4 over representatives of Z[i]/(c)), "
+      f"for all {tested} choices of c = a + bi with a^2 + b^2 = p, p = 1 mod 4 prime, p < {BOUND2}: residue system, character, "
+      f"symbol values at i and -1, multiplicativity, conjugate prime, g4 as a sum over ZMod p, g4 = conj((2a nu/c)_4) tau, "
+      f"twist rule, conjugation rule, and both class-sum identities at the {pinned} pinned c with (a/c)_4 = i^(Q+1), m in {{1, 3, -5, 7}}, n in {{-1, 0, 1, 2}}")

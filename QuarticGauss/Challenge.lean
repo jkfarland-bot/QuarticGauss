@@ -7,10 +7,11 @@ public import Mathlib
 /-!
 # Pinned quartic Gauss sums as class sums (statements)
 
-This file is the statement surface for Lean's comparator. It imports only Mathlib. There are no
-definitions; it states each result with `sorry`; `QuarticGauss/Solution.lean` proves every statement
-with the same name and type, using the development in `QuarticGauss/`. Comparator checks the
-theorems listed in `comparator.json` against the development.
+This file is the statement surface for Lean's comparator. It imports only Mathlib. It restates the
+definitions of `QuarticGauss/SplitPrime.lean` (`etilde`, `qexp`, `qsym`, `g4`) verbatim and states each
+result with `sorry`; `QuarticGauss/Solution.lean` proves every statement with the same name and type,
+using the development in `QuarticGauss/`. Comparator checks the theorems listed in `comparator.json`,
+together with the definitions their statements use, against the development.
 -/
 
 open Complex ComplexConjugate Real
