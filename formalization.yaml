@@ -21,10 +21,13 @@ project:
     and chi quartic with chi(2) = i it proves that the Jacobi sum J(chi, chi) = a + bi has a^2 + b^2 = p, induces
     chi, and has a = 3 mod 4 and b = 6 mod 8, and both class-sum identities at c = J(chi, chi) with hypotheses only
     on p and chi. Finally it proves g4(1, c)^2/p = -c/|c| for every primary c of odd prime norm, using Gauss''s
-    theorem on the sign of the quadratic Gauss sum from those files. The twelve statements of those files (quartic
-    reciprocity with its supplements, the rational laws, and Gauss''s theorem on the sign of the quadratic Gauss
-    sum, all for primes of odd prime norm) are also stated in QuarticGauss/Challenge.lean, in the namespace Reciprocity,
-    so that comparator checks them with the rest.'
+    theorem on the sign of the quadratic Gauss sum from those files. The twelve statements of those files are also
+    stated in QuarticGauss/Challenge.lean, in the namespace Reciprocity, so that comparator checks them with the
+    rest. The quartic reciprocity law among them holds for any two distinct primary primes of Z[i], including inert
+    primes such as -3, of norm 9. The other eleven are restricted individually: Euler''s criterion, multiplicativity,
+    the value at -1, the Jacobi sum, the rational laws, the value of (a/pi)_4 and the supplements for 1 + i and
+    2 are for pi = a + bi of odd prime norm p (with b even, or pi primary, where stated), and Gauss''s theorem on
+    the sign of the quadratic Gauss sum is for an odd prime p.'
   authors:
   - Joseph S. Farland
   license: Apache-2.0
